@@ -1,7 +1,7 @@
 /* 峽谷對決 1.4.7 Service Worker
    策略：安裝時預快取核心檔；導航請求 cache-first + 離線回 index.html；
    其他同源 GET 走 cache-first，miss 才回網路。 */
-const VERSION = 'gvd-149-v33';
+const VERSION = 'gvd-149-v37';
 const CORE = [
   './',
   './index.html',

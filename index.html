@@ -105,7 +105,9 @@ canvas{background:linear-gradient(135deg,#203e36,#122b30 55%,#1a2635)}
 .gvd-region select{flex:1;padding:10px 12px;border-radius:11px;border:1px solid rgba(150,205,255,.3);background:#0b141d;color:#fff;font:inherit}
 .gvd-region label{flex:0 0 56px;font-size:13px;color:#bcd9e6}
 .boot-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
-.boot-bg.on{opacity:.5}
+.boot-bg.w{display:none}
+.boot-bg.on{opacity:.85}
+@media (min-aspect-ratio:1/1){.boot-bg.p{display:none}.boot-bg.w{display:block}}
 .boot-vign{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(8,17,28,.18),rgba(4,9,15,.82));pointer-events:none}
 #bootStage.fade{opacity:0;transition:opacity .6s ease}
 .boot-ver{position:absolute;top:12px;left:14px;font-size:12px;color:#9fc3d6;letter-spacing:.08em;z-index:2;opacity:0;animation:creditsIn 1.2s ease .4s both}
@@ -125,6 +127,31 @@ canvas{background:linear-gradient(135deg,#203e36,#122b30 55%,#1a2635)}
 .boot-progress .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;border:1px solid rgba(120,190,255,.3)}
 .boot-progress .fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#2f7dff,#58b6ff,#8fd6ff);box-shadow:0 0 14px rgba(80,170,255,.7);transition:width .2s linear}
 .boot-pct{margin-top:8px;font-size:13px;color:#bfe2ff;letter-spacing:.1em}
+/* 獨立開始畫面 */
+#gvdLaunch{position:fixed;inset:0;z-index:95;overflow:hidden;display:flex;flex-direction:column}
+#gvdLaunch[hidden]{display:none!important}
+.launch-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
+.launch-bg.w{display:none}
+@media (min-aspect-ratio:1/1){.launch-bg.p{display:none}.launch-bg.w{display:block}}
+.launch-vign{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(8,17,28,.16),rgba(4,9,15,.78));pointer-events:none}
+.launch-brand{position:absolute;top:26px;left:30px;z-index:2}
+.launch-logo{font-weight:900;letter-spacing:.1em;font-size:clamp(30px,5vw,46px);line-height:1;transform:skew(-4deg);background:linear-gradient(180deg,#fffbe8,#ffe9a8 30%,#f4cf6a 55%,#ca9228 80%,#7c530d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(40,22,2,.95)) drop-shadow(0 10px 22px rgba(0,0,0,.55))}
+.launch-logo-en{margin-top:8px;font-size:clamp(12px,1.8vw,16px);letter-spacing:.34em;text-transform:uppercase;color:#e8c96a}
+.launch-credits{margin-top:14px;font-size:clamp(13px,2vw,17px);letter-spacing:.18em;color:#f2d78a}
+.launch-credits-en{margin-top:4px;font-size:clamp(10px,1.5vw,12px);letter-spacing:.18em;color:#9fc3d6}
+.launch-mid{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:7vh;z-index:2}
+.launch-region{display:flex;align-items:center;gap:8px;background:#081220c4;border:1px solid #6fa6b855;border-radius:999px;padding:5px 12px;backdrop-filter:blur(6px);color:#dbe9f7;font-size:13px}
+.launch-region .dot{width:8px;height:8px;border-radius:50%;background:#e5433f;box-shadow:0 0 6px #e5433f}
+.launch-region .dot-free{background:#4cd964;box-shadow:0 0 6px #4cd964}
+.launch-region .dot-normal{background:#ffd15a;box-shadow:0 0 6px #ffd15a}
+.launch-region .dot-full{background:#e5433f;box-shadow:0 0 6px #e5433f}
+.launch-region select{padding:6px 10px;border-radius:9px;background:#0b1524;color:#e8f4ff;border:1px solid #ffffff26}
+.launch-region .region-swap{background:#fff;color:#16232e;border:0;border-radius:999px;padding:6px 13px;font-size:11px;font-weight:800;cursor:pointer}
+.launch-start{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:340px;padding:13px 66px 11px;cursor:pointer;border:0;background:linear-gradient(180deg,#ffedb2 0%,#f4c861 36%,#cb942f 72%,#9a6a1c 100%);clip-path:polygon(0 50%,34px 0,calc(100% - 34px) 0,100% 50%,calc(100% - 34px) 100%,34px 100%);filter:drop-shadow(0 12px 20px #000c);color:#2a1c05}
+.launch-start .ls-cn{font-size:22px;font-weight:900;letter-spacing:.24em;text-indent:.24em;line-height:1}
+.launch-start .ls-en{font-size:10px;font-weight:800;letter-spacing:.36em;text-indent:.36em;opacity:.76;line-height:1}
+.launch-start:active{filter:drop-shadow(0 8px 14px #000a) brightness(1.08)}
+@media(max-width:650px){.launch-start{min-width:280px;padding:12px 50px 10px}.launch-start .ls-cn{font-size:19px}.launch-brand{top:16px;left:16px}}
 .auth-card{position:relative;width:min(500px,92%);background:rgba(13,28,40,.86);border:1px solid rgba(150,205,255,.28);border-radius:22px;padding:26px 26px 22px;box-shadow:0 26px 70px rgba(0,0,0,.6);backdrop-filter:blur(14px);color:#eaf4f8}
 .auth-brand{text-align:center;font-weight:900;letter-spacing:.16em;font-size:clamp(26px,4.4vw,34px);margin:0 0 4px;
   background:linear-gradient(180deg,#fff6d8,#eec65e 55%,#a8791f);-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -177,9 +204,10 @@ canvas{background:linear-gradient(135deg,#203e36,#122b30 55%,#1a2635)}
 <div id="gameNotice"></div><div id="extraPanel"></div>
 
 <div id="gvdBoot" hidden>
-  <video class="boot-bg" id="bootBg" autoplay muted loop playsinline preload="auto" poster="./assets/lobby/poster.jpg"><source src="./assets/lobby/lobby.mp4" type="video/mp4"></video>
+  <video class="boot-bg p" id="bootBg" autoplay muted loop playsinline preload="auto" poster="./poster.jpg"><source src="./lobby.mp4" type="video/mp4"></video>
+  <video class="boot-bg w" id="bootBgW" autoplay muted loop playsinline preload="auto" poster="./poster_wide.jpg"><source src="./lobby_wide.mp4" type="video/mp4"></video>
   <div class="boot-vign"></div>
-  <div class="boot-ver" id="bootVer">1.2</div>
+  <div class="boot-ver" id="bootVer">1.4.9</div>
   <div class="boot-stage" id="bootStage">
     <div class="boot-eyebrow" id="bootEyebrow">ARENA CLASH · SEASON 01</div>
     <div class="boot-title" id="bootTitle">峽谷對決</div>
@@ -188,6 +216,23 @@ canvas{background:linear-gradient(135deg,#203e36,#122b30 55%,#1a2635)}
     <div class="boot-credits-en" id="bootCreditsEn">Producer: Xiao Nao</div>
   </div>
   <div class="boot-progress" id="bootProgress" style="display:none"><div class="bar"><div class="fill" id="bootFill"></div></div><div class="boot-pct" id="bootPct">0%</div></div>
+</div>
+
+<!-- 獨立開始畫面：進度條結束後顯示，背景循環同一支動畫 -->
+<div id="gvdLaunch" hidden>
+  <video class="launch-bg p" id="gvdLaunchBg" autoplay muted loop playsinline preload="auto" poster="./poster.jpg"><source src="./lobby.mp4" type="video/mp4"></video>
+  <video class="launch-bg w" id="gvdLaunchBgW" autoplay muted loop playsinline preload="auto" poster="./poster_wide.jpg"><source src="./lobby_wide.mp4" type="video/mp4"></video>
+  <div class="launch-vign"></div>
+  <div class="launch-brand" data-no-i18n>
+    <div class="launch-logo">峽谷對決</div>
+    <div class="launch-logo-en">CANYON DUEL</div>
+    <div class="launch-credits">製作人：小腦</div>
+    <div class="launch-credits-en">Producer: Xiao Nao</div>
+  </div>
+  <div class="launch-mid">
+    <div class="launch-region" id="gvdLaunchRegion"></div>
+    <button id="gvdLaunchStart" class="launch-start" type="button"><span class="ls-cn"></span><span class="ls-en">START</span></button>
+  </div>
 </div>
 
 <div id="ov"><div class="c">
@@ -1258,7 +1303,7 @@ function openSettings(){
  const langOptions=Object.entries(GAME_LANGS).map(([v,n])=>`<option value="${v}">${n}</option>`).join('');
  const actionNames={up:'向上移動',down:'向下移動',left:'向左移動',right:'向右移動',attack:'普通攻擊',skill1:'技能一',skill2:'技能二',ultimate:'大招',aim:'瞄準／發射',skill4:'技能四',skill5:'技能五',upgrade1:'升級技能一',upgrade2:'升級技能二',upgradeUlt:'升級大招',shop:'打開商店'};
  const keyRows=[0,1].map(i=>`<h3>${i?'P2 鍵位':'P1 鍵位'}</h3><div class="keyGrid">${Object.entries(actionNames).map(([a,n])=>`<label>${n}<button type="button" class="keyPick" data-player="${i}" data-action="${a}">${keyLabel(i,a)}</button></label>`).join('')}</div>`).join('');
- panel('遊戲設置',`<p>語言</p><div id="langBtns" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"></div><p id="surrenderRow"><button id="setSurrender" style="border-color:#c0392b;color:#c0392b">投降／結束本局</button></p><p>鍵位設定（點擊右側按鍵，再按下新按鍵）</p>${keyRows}<p><button id="keyReset">恢復預設鍵位</button></p><p>解說腔（玩梗）</p><div id="castBtns" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"></div><p>音效 / Sound <select id="soundPick"><option value="on">開啟 / On</option><option value="off">關閉 / Off</option></select></p>${window.gvdIsGM&&window.gvdIsGM()?'<p><button id="openGMBtn" style="border-color:#d9a526;color:#d9a526">官方特權</button></p>':''}<p>畫面比例：手機橫屏。此版本為本機單機原型。</p>`);
+ panel('遊戲設置',`<p>語言</p><div id="langBtns" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"></div><p id="surrenderRow"><button id="setSurrender" style="border-color:#c0392b;color:#c0392b">投降／結束本局</button></p><p>鍵位設定（點擊右側按鍵，再按下新按鍵）</p>${keyRows}<p><button id="keyReset">恢復預設鍵位</button></p><p>解說腔（玩梗）</p><div id="castBtns" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"></div><p>音效 / Sound <select id="soundPick"><option value="on">開啟 / On</option><option value="off">關閉 / Off</option></select></p>${window.gvdIsGM&&window.gvdIsGM()?'<p><button id="openGMBtn" style="border-color:#d9a526;color:#d9a526">官方特權</button></p>':''}<p>畫面比例：手機橫屏。此版本為本機單機原型。</p><p style="opacity:.55;font-size:11px;margin-top:6px;text-align:center">峽谷對決 · 1.4.9</p>`);
  const close=document.getElementById('panelClose');if(close)close.onclick=()=>{extraPanel.style.display='none';if(settingsShouldResumeGame){paused=false;settingsShouldResumeGame=false}};
  (function(){var box=document.getElementById('langBtns');if(!box)return;box.innerHTML=Object.entries(GAME_LANGS).map(function(e){var v=e[0],n=e[1],on=currentLanguage()===v;return '<button type="button" class="langBtn" data-lang="'+v+'" style="padding:7px 16px;border-radius:10px;border:1px solid '+(on?'#d9a526':'var(--line)')+';background:'+(on?'rgba(217,165,38,.85)':'transparent')+';font-weight:'+(on?'800':'400')+';">'+n+'</button>'}).join('');box.querySelectorAll('.langBtn').forEach(function(btn){btn.onclick=function(){localProfile.lang=btn.dataset.lang;saveProfile();applyGameLanguage();say(localProfile.lang==='en'?'Language changed':localProfile.lang==='zh-Hans'?'已切换简体中文':'已切換繁體中文');openSettings()}})});
 
@@ -1502,8 +1547,8 @@ window.gvdPlayVoice=function(key){
     const DUBBED=['zh','en'];
     const blang=DUBBED.indexOf(grp)>=0?grp:'en';
     const files=[];
-    if(vsuf)files.push('assets/voice/'+key+'_'+blang+vsuf+'.wav');
-    files.push('assets/voice/'+key+'_'+blang+'.wav');
+    if(vsuf)files.push('./'+key+'_'+blang+vsuf+'.wav');
+    files.push('./'+key+'_'+blang+'.wav');
     const a=new Audio();__voiceAudio=a;
     let fi=0;
     a.onerror=function(){fi++;if(fi<files.length){a.src=files[fi];}};
@@ -1659,27 +1704,30 @@ document.addEventListener('change',e=>{
 
 /* ===== v20 開場動畫：黑場→金色立體標題→製作人→快速進度條，完成後交還登入閘門 ===== */
 (function(){
-  var VER='1.2';
+  var VER='1.4.9';
   try{var sm=localStorage.getItem('gvd_sound');if(sm!==null)__soundEnabled=sm!=='off'}catch(e){}
   var boot=document.getElementById('gvdBoot');if(!boot)return;
-  var bg=document.getElementById('bootBg');
+  var bgs=['bootBg','bootBgW'].map(function(id){return document.getElementById(id);}).filter(Boolean);
+  var bg=bgs[0];
   window.__gvdBooting=true;
-  var TITLE_MS=4500,WAIT_READY_MS=2200,RUN_MS=1200;
+  var TITLE_MS=1200,WAIT_READY_MS=1000,RUN_MS=9000;
   var raf=null,bootStart=null,phase='title',readyFired=false,progStart=null,bgReady=false;
   var stage=document.getElementById('bootStage'),prog=document.getElementById('bootProgress');
 
   function markReady(){if(bgReady)return;bgReady=true;}
-  if(bg){
-    if(bg.readyState>=1)markReady();
-    bg.addEventListener('loadeddata',markReady);
-    bg.addEventListener('canplay',markReady);
-    bg.addEventListener('canplaythrough',markReady);
-  }
+  bgs.forEach(function(v){
+    if(!v)return;
+    if(v.readyState>=1)markReady();
+    v.addEventListener('loadeddata',markReady);
+    v.addEventListener('canplay',markReady);
+    v.addEventListener('canplaythrough',markReady);
+    try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
+  });
 
   function phaseProg(){
     phase='prog';
     stage.classList.add('fade');
-    if(bg)bg.classList.add('on');
+    bgs.forEach(function(v){if(v)v.classList.add('on');});
     prog.style.display='block';
   }
 
@@ -1712,13 +1760,69 @@ document.addEventListener('change',e=>{
     window.dispatchEvent(new Event('gvd-boot-done'));
   }
   function teardown(){
-    try{if(bg){bg.pause();bg.classList.remove('on');}}catch(e){}
+    try{bgs.forEach(function(v){if(v){v.pause();v.classList.remove('on');}});}catch(e){}
     boot.hidden=true;
   }
   window.__gvdBootTeardown=teardown;
 
   function init(){boot.hidden=false;raf=requestAnimationFrame(tick);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+/* ===== 獨立開始畫面：開場進度條結束後顯示，點開始鈕進大廳 ===== */
+(function(){
+  var launch=document.getElementById('gvdLaunch');
+  if(!launch)return;
+  ['gvdLaunchBg','gvdLaunchBgW'].forEach(function(id){var v=document.getElementById(id);if(v){try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}});
+  var start=document.getElementById('gvdLaunchStart');
+  var regionBox=document.getElementById('gvdLaunchRegion');
+  var guard=null;
+  function lp(){try{return (typeof localProfile!=='undefined')?localProfile:{};}catch(e){return {};}}
+  function dict(){try{var T=window.__gvdLobbyT,L=window.__gvdLobbyLang?window.__gvdLobbyLang():'zh-TW';return (T&&T[L])||T['zh-TW']||{};}catch(e){return {}};}
+  function tD(k,fb){var d=dict();return d[k]||fb;}
+  function svrState(i){var r=(i*7+3)%3;return r===0?'free':r===1?'normal':'full'}
+  function svrLabel(st){return st==='free'?tD('smooth','暢快'):st==='full'?tD('full','爆滿'):tD('normal','一般')}
+  function fillRegion(){
+    if(!regionBox||regionBox.dataset.filled)return;
+    var cur=lp().region||1;
+    var regLab=tD('region','區服');
+    var opts='';for(var i=1;i<=100;i++){opts+='<option value="'+i+'"'+(i===cur?' selected':'')+'>'+regLab+' '+i+'</option>';}
+    var st=svrState(cur);
+    regionBox.innerHTML='<span class="dot dot-'+st+'"></span><span class="svr-lab"></span><select aria-label="'+regLab+'">'+opts+'</select><button type="button" class="region-swap"></button>';
+    var lab=regionBox.querySelector('.svr-lab');lab.textContent=svrLabel(st);
+    var sel=regionBox.querySelector('select');
+    function refresh(){var s=svrState(+sel.value);lab.textContent=svrLabel(s);var d=regionBox.querySelector('.dot');if(d)d.className='dot dot-'+s;}
+    if(sel)sel.onchange=function(){var p=lp();p.region=+sel.value;if(typeof saveProfile==='function')saveProfile();refresh();};
+    var sw=regionBox.querySelector('.region-swap');
+    if(sw){sw.textContent=tD('swap','換區');sw.onclick=function(){try{sel.focus();if(sel.showPicker)sel.showPicker();else sel.click();}catch(e){sel.click();}};}
+    regionBox.dataset.filled='1';
+  }
+  function isZh(){try{var l=(typeof gameLang==='function'?gameLang():((typeof localProfile!=='undefined'&&localProfile.lang)||'zh-Hant'))||'zh-Hant';return /^zh/i.test(l);}catch(e){return true}}
+  function applyText(){
+    if(start){var cn=start.querySelector('.ls-cn');if(cn)cn.textContent=tD('startGame','開始遊戲');}
+    var cr=launch.querySelector('.launch-credits'),cre=launch.querySelector('.launch-credits-en');
+    if(cr)cr.textContent=tD('producer','製作人：小腦');
+    var zh=isZh();
+    if(cr)cr.style.display=zh?'':'none';
+    if(cre)cre.style.display=zh?'none':'';
+  }
+  function hideGate(){var g=document.getElementById('gvdAuthGate');if(g&&g.style.display&&g.style.display!=='none'){g.__hiddenByLaunch='1';g.style.display='none';}}
+  function showLaunch(){
+    fillRegion();applyText();
+    launch.hidden=false;
+    hideGate();
+    if(!guard)guard=setInterval(hideGate,200);
+  }
+  function enter(){
+    launch.hidden=true;
+    ['gvdLaunchBg','gvdLaunchBgW'].forEach(function(id){var v=document.getElementById(id);if(v)v.pause();});
+    if(guard){clearInterval(guard);guard=null;}
+    var g=document.getElementById('gvdAuthGate');
+    if(g&&g.__hiddenByLaunch==='1'){g.__hiddenByLaunch='0';g.style.display='flex';}
+    try{if(window.__gvdBootTeardown)window.__gvdBootTeardown();}catch(e){}
+  }
+  if(start)start.addEventListener('click',enter);
+  window.addEventListener('gvd-boot-done',function(){setTimeout(showLaunch,300);});
 })();
 
 // 主介面個人資料／頭像／好友／段位：本機保存，聯機需要伺服器版本
@@ -2033,6 +2137,7 @@ function translatePage(){
   } else if(n.nodeType===1){
    // 不要翻譯 script / style 內容，否則會把程式碼識別字改壞
    if(n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.tagName==='TEXTAREA')return;
+   if(n.hasAttribute('data-no-i18n'))return;
    for(const a of ['placeholder','title','aria-label']){
     if(n.hasAttribute(a))__txAttr(n,a);
    }
@@ -4628,7 +4733,8 @@ let idleActions=1;
 // 有內建 GLB 模型的英雄：中文英雄名 → viewer 模型 key；其餘英雄維持 2D 立繪。
 const GVD_3D_MODEL={'安琪拉':'angela','孫悟空':'monkey','李信':'lixin','魯班':'luban','朵莉亞':'doria'};
 function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');let done=false;const timer=setTimeout(()=>{if(done)return;done=true;s.remove();reject(new Error('3D 引擎載入逾時，請確認網路連線後再試'))},15000);s.src=src;s.onload=()=>{if(done)return;done=true;clearTimeout(timer);resolve()};s.onerror=()=>{if(done)return;done=true;clearTimeout(timer);reject(new Error('3D 引擎載入失敗，請確認網路連線'))};document.head.appendChild(s);});}
-function libraries(){if(libsPromise)return libsPromise;libsPromise=(async()=>{await loadScript('./three.min.js');await loadScript('./GLTFLoader.js');await loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');return window.THREE;})();return libsPromise;}
+function loadScriptFallback(srcs){return new Promise((res,rej)=>{let i=0;const next=()=>{if(i>=srcs.length){rej(new Error('3D 控制器載入失敗，請確認網路'));return}loadScript(srcs[i]).then(res,()=>{i++;next()});};next();});}
+function libraries(){if(libsPromise)return libsPromise;libsPromise=(async()=>{await loadScript('./three.min.js');await loadScript('./GLTFLoader.js');await loadScriptFallback(['./OrbitControls.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js']);return window.THREE;})();return libsPromise;}
 function showStatus(msg){status.textContent=msg;status.style.display='flex';}
 function hideStatus(){status.style.display='none';}
 function setup(){THREE=window.THREE;scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(5,3.2,6);renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;stage.insertBefore(renderer.domElement,document.getElementById('gvd3dInfo'));scene.add(new THREE.HemisphereLight(0xc9efff,0x24313d,2.6));const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(4,7,5);scene.add(key);const rim=new THREE.DirectionalLight(0x49cce7,2);rim.position.set(-4,3,-4);scene.add(rim);const floor=new THREE.Mesh(new THREE.CylinderGeometry(2,2,.12,48),new THREE.MeshStandardMaterial({color:0x254b58,metalness:.45,roughness:.55}));floor.position.y=-.06;scene.add(floor);controls=new THREE.OrbitControls(camera,renderer.domElement);controls.target.set(0,0,1.65);controls.enableDamping=true;controls.minDistance=3.4;controls.maxDistance=10;controls.maxPolarAngle=Math.PI*.48;loader=new THREE.GLTFLoader();resize();}
@@ -9052,15 +9158,15 @@ if(document.readyState!=='loading')setTimeout(addNav,1700);else document.addEven
 /* ===== 《峽谷對決》1.4.9 大廳改版（王者榮耀式：影片主舞台 + 金框卡片 + 底部導航） ===== */
 (function(){
  var T={
- 'zh-TW':{room:"開房間",ingame:"遊戲中",offline:"離線",skinC:"定制",prep:"備戰",team:"戰隊",bp:"戰令",gift:"禮冊",hub:"玩法大廳",farm:"王者農場",dl:"下載",disc:"發現",live:"開播",chCh:"綜合",chMsg:"家貓愛賣萌：召集王者峽谷(1/5)",lv:"Lv.",win1:"首勝獎勵可用",f1:"三路九塔",f2:"多英雄選擇",f3:"本機雙人",f4:"三語言",rankName:"段位",daily:"每日任務 · 登入簽到",dailySub:"完成 1 場對局領 20 點券",claim:"領取",play:'對戰模式',playSub:'PLAY NOW',rank:'排位賽',rankSub:'RANKED',event:'活動中心',eventSub:'EVENTS',hero:'英雄',skin:'皮膚',bag:'背包',friend:'好友',noFriend:'目前還未添加好友',stOn:'在線',stOff:'離線',inMatch:'對局中',friendList:'好友名單',friendDuel:'邀請對戰',inviteSent:'邀請已送出（本機示範）',delFriend:'刪除',teamTab:'車隊',recentTab:'最近',nearbyTab:'附近',tabEmpty:'尚無資料',reserve:'預約',watch:'僅觀戰',inQueue:'列隊中',matchTime:'開局 {m} 分鐘',dm:'私訊',dmDemo:'好友私訊（本機示範）',reserveMsg:'已預約（本機示範）',watchMsg:'已加入觀戰（本機示範）',match:'匹配',inviteTo:'選擇要邀請好友參加的模式',inviteRankMsg:'已邀請 {n} 進入排位賽（本機示範）',inviteMatchMsg:'已邀請 {n} 進入匹配（本機示範）',roomTitleRank:'排位賽房間',roomTitleMatch:'匹配房間',roomCode:'房號',matching:'匹配中',leaveRoom:'離開',recruit:'招募隊友',joinRoom:'加入',startGame:'開始遊戲',cancelMatch:'取消匹配',emptySlot:'空位',you:'你',aiSlot:'人機',invite:'邀請',invited:'已邀請',joinCodePh:'輸入房號',recruitMsg:'已發布招募，房號 {c}，等待隊友加入（本機示範）',joinNotFound:'查無此房號（本機原型）',joinOk:'玩家已加入房間',heroPick:'選擇英雄',lanePick:'選擇分路',roomFriend:'好友',busy:'忙碌中',joinedPlayer:'玩家',home:'我的',start:'進入對戰',pick:'選角與模式',close:'收合',season:'S1 · 榮耀賽季',news:'公告',region:'区服',smooth:'畅快',full:'爆满',normal:'一般',producer:'制作人：小脑',region:'區服',smooth:'暢快',full:'爆滿',normal:'一般',producer:'製作人：小腦',mail:'郵箱',set:'設置',shop:'商城',rule:'玩法說明',vs:'對手（電腦）',solo:'單人',duo:'雙人分屏',online:'線上對戰',glb:'真實 GLB 三視',show3d:'英雄立繪 3D',cur:'點券',dia:'鑽石'},
- 'zh-CN':{room:"开房间",ingame:"游戏中",offline:"离线",skinC:"定制",prep:"备战",team:"战队",bp:"战令",gift:"礼册",hub:"玩法大厅",farm:"王者农场",dl:"下载",disc:"发现",live:"开播",chCh:"综合",chMsg:"家猫爱卖萌：召集王者峡谷(1/5)",lv:"Lv.",win1:"首胜奖励可用",f1:"三路九塔",f2:"多英雄选择",f3:"本机双人",f4:"三语言",rankName:"段位",daily:"每日任务 · 登录签到",dailySub:"完成 1 场对局领 20 点券",claim:"领取",play:'对战模式',playSub:'PLAY NOW',rank:'排位赛',rankSub:'RANKED',event:'活动中心',eventSub:'EVENTS',hero:'英雄',skin:'皮肤',bag:'背包',friend:'好友',noFriend:'目前还未添加好友',stOn:'在线',stOff:'离线',inMatch:'对局中',friendList:'好友名单',friendDuel:'邀请对战',inviteSent:'邀请已送出（本机示范）',delFriend:'删除',teamTab:'车队',recentTab:'最近',nearbyTab:'附近',tabEmpty:'暂无资料',reserve:'预约',watch:'仅观战',inQueue:'队列中',matchTime:'开局 {m} 分钟',dm:'私信',dmDemo:'好友私信（本机示范）',reserveMsg:'已预约（本机示范）',watchMsg:'已加入观战（本机示范）',match:'匹配',inviteTo:'选择要邀请好友参加的模式',inviteRankMsg:'已邀请 {n} 进入排位赛（本机示范）',inviteMatchMsg:'已邀请 {n} 进入匹配（本机示范）',roomTitleRank:'排位赛房间',roomTitleMatch:'匹配房间',roomCode:'房号',matching:'匹配中',leaveRoom:'离开',recruit:'招募队友',joinRoom:'加入',startGame:'开始游戏',cancelMatch:'取消匹配',emptySlot:'空位',you:'你',aiSlot:'人机',invite:'邀请',invited:'已邀请',joinCodePh:'输入房号',recruitMsg:'已发布招募，房号 {c}，等待队友加入（本机示范）',joinNotFound:'查无此房号（本机原型）',joinOk:'玩家已加入房间',heroPick:'选择英雄',lanePick:'选择分路',roomFriend:'好友',busy:'忙碌中',joinedPlayer:'玩家',home:'我的',start:'进入对战',pick:'选角与模式',close:'收起',season:'S1 · 荣耀赛季',news:'公告',region:'区服',smooth:'畅快',full:'爆满',normal:'一般',producer:'制作人：小脑',mail:'邮箱',set:'设置',shop:'商城',rule:'玩法说明',vs:'对手（电脑）',solo:'单人',duo:'双人分屏',online:'线上对战',glb:'真实 GLB 三视',show3d:'英雄立绘 3D',cur:'点券',dia:'钻石'},
- 'en':{room:"Rooms",ingame:"In game",offline:"Offline",play:'Battle',playSub:'PLAY NOW',rank:'Ranked',rankSub:'RANKED',event:'Events',eventSub:'EVENTS',hero:'Heroes',skin:'Skins',bag:'Bag',friend:'Friends',noFriend:'No friends yet',stOn:'Online',stOff:'Offline',inMatch:'In match',friendList:'Friends',friendDuel:'Duel',inviteSent:'Invite sent (local demo)',delFriend:'Remove',teamTab:'Team',recentTab:'Recent',nearbyTab:'Nearby',tabEmpty:'No data',reserve:'Reserve',watch:'Spectate only',inQueue:'In queue',matchTime:'In match {m} min',dm:'DM',dmDemo:'Friend DM (local demo)',reserveMsg:'Reserved (local demo)',watchMsg:'Now spectating (local demo)',match:'Match',inviteTo:'Choose the mode to invite your friend to',inviteRankMsg:'Invited {n} to ranked (local demo)',inviteMatchMsg:'Invited {n} to matchmaking (local demo)',roomTitleRank:'Ranked room',roomTitleMatch:'Match room',roomCode:'Room',matching:'Matching',leaveRoom:'Leave',recruit:'Recruit',joinRoom:'Join',startGame:'Start',cancelMatch:'Cancel',emptySlot:'Open',you:'You',aiSlot:'Bot',invite:'Invite',invited:'Invited',joinCodePh:'Room code',recruitMsg:'Recruit posted, room {c}; waiting for teammates (local demo).',joinNotFound:'Room not found (local demo)',joinOk:'Player joined',heroPick:'Choose hero',lanePick:'Choose lane',roomFriend:'Friend',busy:'Busy',joinedPlayer:'Player',home:'Me',start:'Enter Battle',pick:'Mode & Pick',close:'Collapse',season:'S1 · Honor Season',news:'Notice',region:'Server',smooth:'Smooth',full:'Full',normal:'Normal',producer:'Producer: Xiaonao',mail:'Mail',set:'Settings',shop:'Shop',rule:'How to play',vs:'Opponent (AI)',solo:'Solo',duo:'Local 2P',online:'Online',glb:'Real GLB 3-View',show3d:'Hero Art 3D',cur:'Tickets',dia:'Diamonds',rankName:"Rank",daily:"Daily · Sign-in",dailySub:"Play 1 match to claim 20 tickets",claim:"Claim",skinC:"Custom",prep:"Loadout",team:"Team",bp:"Pass",gift:"Gift Book",hub:"Game Hub",farm:"Farm",dl:"Download",disc:"Discover",live:"Stream",chCh:"General",chMsg:"Party: Canyon (1/5)",lv:"Lv.",win1:"First win reward ready",f1:"3 Lanes · 9 Towers",f2:"Many Heroes",f3:"Local 2P",f4:"3 Languages"},
- 'ja':{room:"ルーム",ingame:"プレイ中",offline:"オフライン",skinC:"カスタム",prep:"準備",team:"チーム",bp:"パス",gift:"ギフト帳",hub:"ゲームハブ",farm:"ファーム",dl:"ダウンロード",disc:"発見",live:"配信",chCh:"総合",chMsg:"パーティー：峡谷(1/5)",lv:"Lv.",win1:"初勝利報酬あり",f1:"3レーン・9タワー",f2:"多彩なヒーロー",f3:"ローカル2P",f4:"3言語",rankName:"段位",daily:"デイリー・ログイン",dailySub:"1戦プレイで20チケット受取",claim:"受取",play:'対戦モード',playSub:'PLAY NOW',rank:'ランク戦',rankSub:'RANKED',event:'イベント',eventSub:'EVENTS',hero:'ヒーロー',skin:'スキン',bag:'バッグ',friend:'フレンド',noFriend:'まだフレンドがいません',stOn:'オンライン',stOff:'オフライン',inMatch:'対戦中',friendList:'フレンド一覧',friendDuel:'対戦に誘う',inviteSent:'招待を送りました（ローカル）',delFriend:'削除',teamTab:'チーム',recentTab:'最近',nearbyTab:'近く',tabEmpty:'データなし',reserve:'予約',watch:'観戦のみ',inQueue:'マッチング中',matchTime:'試合開始 {m} 分',dm:'メッセージ',dmDemo:'フレンドメッセージ（ローカル）',reserveMsg:'予約済み（ローカル）',watchMsg:'観戦に参加（ローカル）',match:'マッチング',inviteTo:'招待するモードを選択',inviteRankMsg:'{n} をランクに招待しました（ローカル）',inviteMatchMsg:'{n} をマッチングに招待しました（ローカル）',roomTitleRank:'ランク戦ルーム',roomTitleMatch:'マッチルーム',roomCode:'ルーム番号',matching:'マッチング中',leaveRoom:'退出',recruit:'募集',joinRoom:'参加',startGame:'ゲーム開始',cancelMatch:'マッチ取消',emptySlot:'空き',you:'あなた',aiSlot:'AI',invite:'招待',invited:'招待済み',joinCodePh:'ルーム番号',recruitMsg:'募集を投稿しました。番号 {c}。チームメイト待ち（ローカル）',joinNotFound:'ルームが見つかりません（ローカル）',joinOk:'プレイヤーが参加',heroPick:'ヒーロー選択',lanePick:'ロール選択',roomFriend:'フレンド',busy:'対戦中',joinedPlayer:'プレイヤー',home:'マイページ',start:'対戦へ',pick:'モードと選択',close:'閉じる',season:'S1 · 栄光シーズン',news:'お知らせ',region:'サーバー',smooth:'快適',full:'満員',normal:'普通',producer:'制作：小脳',mail:'メール',set:'設定',shop:'ショップ',rule:'遊び方',vs:'対戦相手（AI）',solo:'ソロ',duo:'2人分割',online:'オンライン',glb:'GLB 三面図',show3d:'立ち絵 3D',cur:'チケット',dia:'ダイヤ'},
- 'ru':{room:"Комнаты",ingame:"В игре",offline:"Не в сети",skinC:"Костюм",prep:"Сборка",team:"Отряд",bp:"Пропуск",gift:"Книга",hub:"Хаб",farm:"Ферма",dl:"Загрузка",disc:"Обзор",live:"Стрим",chCh:"Общий",chMsg:"Отряд: Кањон 1/5",lv:"Ур.",win1:"Награда за победу",f1:"3 линии · 9 башен",f2:"Много героев",f3:"2 игрока",f4:"3 языка",rankName:"Ранг",daily:"Ежедневно: вход",dailySub:"Сыграйте 1 бой и получите 20 билетов",claim:"Получить",play:'Бой',playSub:'PLAY NOW',rank:'Рейтинг',rankSub:'RANKED',event:'События',eventSub:'EVENTS',hero:'Герои',skin:'Скины',bag:'Инвентарь',friend:'Друзья',noFriend:'Пока нет друзей',stOn:'В сети',stOff:'Не в сети',inMatch:'В бою',friendList:'Друзья',friendDuel:'Вызвать на бой',inviteSent:'Приглашение отправлено (демо)',delFriend:'Удалить',teamTab:'Команда',recentTab:'Недавние',nearbyTab:'Рядом',tabEmpty:'Нет данных',reserve:'Резерв',watch:'Только наблюдение',inQueue:'В очереди',matchTime:'В бою {m} мин',dm:'ЛС',dmDemo:'ЛС другу (демо)',reserveMsg:'Зарезервировано (демо)',watchMsg:'Наблюдение (демо)',match:'Матч',inviteTo:'Выберите режим приглашения',inviteRankMsg:'{n} приглашён в рейтинг (демо)',inviteMatchMsg:'{n} приглашён в матч (демо)',roomTitleRank:'Рейтинговая комната',roomTitleMatch:'Комната матча',roomCode:'Код',matching:'Подбор',leaveRoom:'Выйти',recruit:'Набор',joinRoom:'Войти',startGame:'Старт',cancelMatch:'Отмена',emptySlot:'Свободно',you:'Вы',aiSlot:'ИИ',invite:'Пригласить',invited:'Приглашён',joinCodePh:'Код комнаты',recruitMsg:'Объявлен набор, код {c}; ждём союзников (демо).',joinNotFound:'Комната не найдена (демо)',joinOk:'Игрок вошёл',heroPick:'Выбор героя',lanePick:'Выбор линии',roomFriend:'Друг',busy:'Занят',joinedPlayer:'Игрок',home:'Профиль',start:'В бой',pick:'Режим и выбор',close:'Свернуть',season:'S1 · Сезон чести',news:'Новости',region:'Сервер',smooth:'Гладко',full:'Полный',normal:'Обычный',producer:'Продюсер: Сяо Нао',mail:'Почта',set:'Настройки',shop:'Магазин',rule:'Как играть',vs:'Противник (ИИ)',solo:'Соло',duo:'2 игрока',online:'Онлайн',glb:'GLB 3 вида',show3d:'Арт 3D',cur:'Билеты',dia:'Алмазы'},
- 'de':{room:"Räume",ingame:"Im Spiel",offline:"Offline",skinC:"Anpassen",prep:"Loadout",team:"Team",bp:"Pass",gift:"Geschenk",hub:"Hub",farm:"Farm",dl:"Download",disc:"Entdecken",live:"Stream",chCh:"Allgemein",chMsg:"Gruppe: Schlucht 1/5",lv:"Lv.",win1:"Siegesbelohnung",f1:"3 Lanes · 9 Türme",f2:"Viele Helden",f3:"2 Spieler",f4:"3 Sprachen",rankName:"Rang",daily:"Täglich: Anmeldung",dailySub:"1 Match spielen, 20 Tickets erhalten",claim:"Abholen",play:'Kampf',playSub:'PLAY NOW',rank:'Rangliste',rankSub:'RANKED',event:'Events',eventSub:'EVENTS',hero:'Helden',skin:'Skins',bag:'Beutel',friend:'Freunde',noFriend:'Noch keine Freunde',stOn:'Online',stOff:'Offline',inMatch:'Im Spiel',friendList:'Freunde',friendDuel:'Duell',inviteSent:'Einladung gesendet (Demo)',delFriend:'Entfernen',teamTab:'Team',recentTab:'Zuletzt',nearbyTab:'In der Nähe',tabEmpty:'Keine Daten',reserve:'Reservieren',watch:'Nur Zuschauen',inQueue:'In Warteschlange',matchTime:'Im Spiel {m} Min',dm:'Nachricht',dmDemo:'Freundnachricht (Demo)',reserveMsg:'Reserviert (Demo)',watchMsg:'Zuschauen (Demo)',match:'Match',inviteTo:'Modus für die Einladung wählen',inviteRankMsg:'{n} für Rang eingeladen (Demo)',inviteMatchMsg:'{n} für Matchmaking eingeladen (Demo)',roomTitleRank:'Rang-Raum',roomTitleMatch:'Match-Raum',roomCode:'Raum',matching:'Suche',leaveRoom:'Verlassen',recruit:'Rekrutieren',joinRoom:'Beitreten',startGame:'Start',cancelMatch:'Abbrechen',emptySlot:'Frei',you:'Du',aiSlot:'KI',invite:'Einladen',invited:'Eingeladen',joinCodePh:'Raumcode',recruitMsg:'Rekrutierung gepostet, Raum {c}; warte auf Team (Demo).',joinNotFound:'Raum nicht gefunden (Demo)',joinOk:'Spieler beigetreten',heroPick:'Held wählen',lanePick:'Lane wählen',roomFriend:'Freund',busy:'Beschäftigt',joinedPlayer:'Spieler',home:'Profil',start:'Zum Kampf',pick:'Modus & Auswahl',close:'Einklappen',season:'S1 · Ehren-Saison',news:'Hinweis',region:'Server',smooth:'Glatt',full:'Voll',normal:'Normal',producer:'Produzent: Xiaonao',mail:'Post',set:'Einstellungen',shop:'Shop',rule:'Spielanleitung',vs:'Gegner (KI)',solo:'Solo',duo:'2 Spieler',online:'Online',glb:'GLB 3-Ansicht',show3d:'Art 3D',cur:'Tickets',dia:'Diamanten'},
- 'es':{room:"Salas",ingame:"En partida",offline:"Desconectado",skinC:"Aspecto",prep:"Equipar",team:"Equipo",bp:"Pase",gift:"Libro",hub:"Hub",farm:"Granja",dl:"Descargar",disc:"Descubrir",live:"Stream",chCh:"General",chMsg:"Grupo: Cañón 1/5",lv:"Nv.",win1:"Recompensa lista",f1:"3 líneas · 9 torres",f2:"Muchos héroes",f3:"2 jugadores",f4:"3 idiomas",rankName:"Rango",daily:"Diario: inicio de sesión",dailySub:"Juega 1 partida y recibe 20 boletos",claim:"Reclamar",play:'Batalla',playSub:'PLAY NOW',rank:'Clasificatoria',rankSub:'RANKED',event:'Eventos',eventSub:'EVENTS',hero:'Héroes',skin:'Aspectos',bag:'Mochila',friend:'Amigos',noFriend:'Aún no hay amigos',stOn:'En línea',stOff:'Desconectado',inMatch:'En partida',friendList:'Amigos',friendDuel:'Duelo',inviteSent:'Invitación enviada (demo)',delFriend:'Eliminar',teamTab:'Equipo',recentTab:'Recientes',nearbyTab:'Cercanos',tabEmpty:'Sin datos',reserve:'Reservar',watch:'Solo espectador',inQueue:'En cola',matchTime:'En partida {m} min',dm:'Mensaje',dmDemo:'Mensaje amigo (demo)',reserveMsg:'Reservado (demo)',watchMsg:'Espectador (demo)',match:'Partida',inviteTo:'Elige el modo para invitar',inviteRankMsg:'{n} invitado a clasificatoria (demo)',inviteMatchMsg:'{n} invitado a partida (demo)',roomTitleRank:'Sala clasificatoria',roomTitleMatch:'Sala de partida',roomCode:'Código',matching:'Buscando',leaveRoom:'Salir',recruit:'Reclutar',joinRoom:'Unirse',startGame:'Empezar',cancelMatch:'Cancelar',emptySlot:'Libre',you:'Tú',aiSlot:'IA',invite:'Invitar',invited:'Invitado',joinCodePh:'Código de sala',recruitMsg:'Recluta publicada, sala {c}; esperando compañeros (demo).',joinNotFound:'Sala no encontrada (demo)',joinOk:'Jugador unido',heroPick:'Elegir héroe',lanePick:'Elegir carril',roomFriend:'Amigo',busy:'Ocupado',joinedPlayer:'Jugador',home:'Perfil',start:'Entrar en batalla',pick:'Modo y selección',close:'Cerrar',season:'S1 · Temporada de honor',news:'Aviso',region:'Servidor',smooth:'Fluido',full:'Lleno',normal:'Normal',producer:'Productor: Xiaonao',mail:'Correo',set:'Ajustes',shop:'Tienda',rule:'Cómo jugar',vs:'Rival (IA)',solo:'Solo',duo:'2 jugadores',online:'En línea',glb:'GLB 3 vistas',show3d:'Arte 3D',cur:'Boletos',dia:'Diamantes'},
- 'ko':{room:"방 만들기",ingame:"게임 중",offline:"오프라인",skinC:"커스텀",prep:"장비",team:"팀",bp:"패스",gift:"선물함",hub:"게임 허브",farm:"농장",dl:"다운로드",disc:"발견",live:"방송",chCh:"전체",chMsg:"파티: 협곡 1/5",lv:"Lv.",win1:"첫 승 보상",f1:"3레인 · 9타워",f2:"다양한 영웅",f3:"2인 로컬",f4:"3개 언어",rankName:"랭크",daily:"일일 · 출석",dailySub:"1경기 완료 시 20 티켓",claim:"받기",play:'대전 모드',playSub:'PLAY NOW',rank:'랭크전',rankSub:'RANKED',event:'이벤트 센터',eventSub:'EVENTS',hero:'영웅',skin:'스킨',bag:'가방',friend:'친구',noFriend:'친구가 아직 없습니다',stOn:'온라인',stOff:'오프라인',inMatch:'게임 중',friendList:'친구 목록',friendDuel:'대전 초대',inviteSent:'초대를 보냈습니다 (로컬)',delFriend:'삭제',teamTab:'팀',recentTab:'최근',nearbyTab:'주변',tabEmpty:'데이터 없음',reserve:'예약',watch:'관전만',inQueue:'대기열',matchTime:'경기 시작 {m}분',dm:'쪽지',dmDemo:'친구 쪽지 (로컬)',reserveMsg:'예약됨 (로컬)',watchMsg:'관전 참여 (로컬)',match:'매칭',inviteTo:'초대할 모드 선택',inviteRankMsg:'{n}을(를) 랭크에 초대했습니다 (로컬)',inviteMatchMsg:'{n}을(를) 매칭에 초대했습니다 (로컬)',roomTitleRank:'랭크전 방',roomTitleMatch:'매칭 방',roomCode:'방번호',matching:'매칭 중',leaveRoom:'나가기',recruit:'모집',joinRoom:'참가',startGame:'게임 시작',cancelMatch:'취소',emptySlot:'빈자리',you:'나',aiSlot:'AI',invite:'초대',invited:'초대됨',joinCodePh:'방번호',recruitMsg:'모집을 게시했습니다. 방 {c}; 팀원 대기 중 (로컬)',joinNotFound:'방을 찾을 수 없습니다 (로컬)',joinOk:'플레이어 참가',heroPick:'영웅 선택',lanePick:'포지션 선택',roomFriend:'친구',busy:'게임 중',joinedPlayer:'플레이어',home:'내 정보',start:'대전 시작',pick:'모드와 선택',close:'접기',season:'S1 · 영광 시즌',news:'공지',region:'서버',smooth:'쾌적',full:'만원',normal:'일반',producer:'제작자: 샤오나오',mail:'우편',set:'설정',shop:'상점',rule:'게임 방법',vs:'상대 (AI)',solo:'솔로',duo:'2인 분할',online:'온라인',glb:'GLB 3면도',show3d:'일러스트 3D',cur:'티켓',dia:'다이아'},
- 'fr':{room:"Salons",ingame:"En jeu",offline:"Hors ligne",skinC:"Apparence",prep:"Équipement",team:"Équipe",bp:"Passe",gift:"Carnet",hub:"Hub",farm:"Ferme",dl:"Télécharger",disc:"Découvrir",live:"Stream",chCh:"Général",chMsg:"Groupe : Canyon 1/5",lv:"Nv.",win1:"Récompense prête",f1:"3 voies · 9 tours",f2:"Nombreux héros",f3:"2 joueurs",f4:"3 langues",rankName:"Rang",daily:"Quotidien : connexion",dailySub:"Jouez 1 partie pour 20 tickets",claim:"Récupérer",play:'Bataille',playSub:'PLAY NOW',rank:'Classé',rankSub:'RANKED',event:'Événements',eventSub:'EVENTS',hero:'Héros',skin:'Skins',bag:'Sac',friend:'Amis',noFriend:'Pas d’amis pour l’instant',stOn:'En ligne',stOff:'Hors ligne',inMatch:'En partie',friendList:'Amis',friendDuel:'Défi',inviteSent:'Invitation envoyée (démo)',delFriend:'Retirer',teamTab:'Équipe',recentTab:'Récents',nearbyTab:'Proches',tabEmpty:'Aucune donnée',reserve:'Réserver',watch:'Spectateur seul',inQueue:'En file',matchTime:'En partie {m} min',dm:'Message',dmDemo:'Message ami (démo)',reserveMsg:'Réservé (démo)',watchMsg:'Spectateur (démo)',match:'Match',inviteTo:'Choisir le mode d’invitation',inviteRankMsg:'{n} invité en classé (démo)',inviteMatchMsg:'{n} invité en match (démo)',roomTitleRank:'Salon classé',roomTitleMatch:'Salon de match',roomCode:'Code',matching:'Recherche',leaveRoom:'Quitter',recruit:'Recruter',joinRoom:'Rejoindre',startGame:'Jouer',cancelMatch:'Annuler',emptySlot:'Libre',you:'Vous',aiSlot:'IA',invite:'Inviter',invited:'Invité',joinCodePh:'Code du salon',recruitMsg:'Recrutement publié, salon {c}; attente des coéquipiers (démo).',joinNotFound:'Salon introuvable (démo)',joinOk:'Joueur rejoint',heroPick:'Choisir héros',lanePick:'Choisir voie',roomFriend:'Ami',busy:'Occupé',joinedPlayer:'Joueur',home:'Profil',start:'Entrer en bataille',pick:'Mode et sélection',close:'Réduire',season:'S1 · Saison d’honneur',news:'Avis',region:'Serveur',smooth:'Fluide',full:'Complet',normal:'Normal',producer:'Producteur: Xiaonao',mail:'Courrier',set:'Réglages',shop:'Boutique',rule:'Comment jouer',vs:'Adversaire (IA)',solo:'Solo',duo:'2 joueurs',online:'En ligne',glb:'GLB 3 vues',show3d:'Art 3D',cur:'Tickets',dia:'Diamants'}
+ 'zh-TW':{room:"開房間",ingame:"遊戲中",offline:"離線",skinC:"定制",prep:"備戰",team:"戰隊",bp:"戰令",gift:"禮冊",hub:"玩法大廳",farm:"王者農場",dl:"下載",disc:"發現",live:"開播",chCh:"綜合",chMsg:"家貓愛賣萌：召集王者峽谷(1/5)",lv:"Lv.",win1:"首勝獎勵可用",f1:"三路九塔",f2:"多英雄選擇",f3:"本機雙人",f4:"三語言",rankName:"段位",daily:"每日任務 · 登入簽到",dailySub:"完成 1 場對局領 20 點券",claim:"領取",play:'對戰模式',playSub:'PLAY NOW',rank:'排位賽',rankSub:'RANKED',event:'活動中心',eventSub:'EVENTS',hero:'英雄',skin:'皮膚',bag:'背包',friend:'好友',noFriend:'目前還未添加好友',stOn:'在線',stOff:'離線',inMatch:'對局中',friendList:'好友名單',friendDuel:'邀請對戰',inviteSent:'邀請已送出（本機示範）',delFriend:'刪除',teamTab:'車隊',recentTab:'最近',nearbyTab:'附近',tabEmpty:'尚無資料',reserve:'預約',watch:'僅觀戰',inQueue:'列隊中',matchTime:'開局 {m} 分鐘',dm:'私訊',dmDemo:'好友私訊（本機示範）',reserveMsg:'已預約（本機示範）',watchMsg:'已加入觀戰（本機示範）',match:'匹配',inviteTo:'選擇要邀請好友參加的模式',inviteRankMsg:'已邀請 {n} 進入排位賽（本機示範）',inviteMatchMsg:'已邀請 {n} 進入匹配（本機示範）',roomTitleRank:'排位賽房間',roomTitleMatch:'匹配房間',roomCode:'房號',matching:'匹配中',leaveRoom:'離開',recruit:'招募隊友',joinRoom:'加入',startGame:'開始遊戲',cancelMatch:'取消匹配',emptySlot:'空位',you:'你',aiSlot:'人機',invite:'邀請',invited:'已邀請',joinCodePh:'輸入房號',recruitMsg:'已發布招募，房號 {c}，等待隊友加入（本機示範）',joinNotFound:'查無此房號（本機原型）',joinOk:'玩家已加入房間',heroPick:'選擇英雄',lanePick:'選擇分路',roomFriend:'好友',busy:'忙碌中',joinedPlayer:'玩家',home:'我的',start:'進入對戰',pick:'選角與模式',close:'收合',season:'S1 · 榮耀賽季',news:'公告',region:'区服',smooth:'畅快',full:'爆满',normal:'一般',producer:'制作人：小脑',region:'區服',swap:'換區',smooth:'暢快',full:'爆滿',normal:'一般',producer:'製作人：小腦',mail:'郵箱',set:'設置',shop:'商城',rule:'玩法說明',vs:'對手（電腦）',solo:'單人',duo:'雙人分屏',online:'線上對戰',glb:'真實 GLB 三視',show3d:'英雄立繪 3D',cur:'點券',dia:'鑽石'},
+ 'zh-CN':{room:"开房间",ingame:"游戏中",offline:"离线",skinC:"定制",prep:"备战",team:"战队",bp:"战令",gift:"礼册",hub:"玩法大厅",farm:"王者农场",dl:"下载",disc:"发现",live:"开播",chCh:"综合",chMsg:"家猫爱卖萌：召集王者峡谷(1/5)",lv:"Lv.",win1:"首胜奖励可用",f1:"三路九塔",f2:"多英雄选择",f3:"本机双人",f4:"三语言",rankName:"段位",daily:"每日任务 · 登录签到",dailySub:"完成 1 场对局领 20 点券",claim:"领取",play:'对战模式',playSub:'PLAY NOW',rank:'排位赛',rankSub:'RANKED',event:'活动中心',eventSub:'EVENTS',hero:'英雄',skin:'皮肤',bag:'背包',friend:'好友',noFriend:'目前还未添加好友',stOn:'在线',stOff:'离线',inMatch:'对局中',friendList:'好友名单',friendDuel:'邀请对战',inviteSent:'邀请已送出（本机示范）',delFriend:'删除',teamTab:'车队',recentTab:'最近',nearbyTab:'附近',tabEmpty:'暂无资料',reserve:'预约',watch:'仅观战',inQueue:'队列中',matchTime:'开局 {m} 分钟',dm:'私信',dmDemo:'好友私信（本机示范）',reserveMsg:'已预约（本机示范）',watchMsg:'已加入观战（本机示范）',match:'匹配',inviteTo:'选择要邀请好友参加的模式',inviteRankMsg:'已邀请 {n} 进入排位赛（本机示范）',inviteMatchMsg:'已邀请 {n} 进入匹配（本机示范）',roomTitleRank:'排位赛房间',roomTitleMatch:'匹配房间',roomCode:'房号',matching:'匹配中',leaveRoom:'离开',recruit:'招募队友',joinRoom:'加入',startGame:'开始游戏',cancelMatch:'取消匹配',emptySlot:'空位',you:'你',aiSlot:'人机',invite:'邀请',invited:'已邀请',joinCodePh:'输入房号',recruitMsg:'已发布招募，房号 {c}，等待队友加入（本机示范）',joinNotFound:'查无此房号（本机原型）',joinOk:'玩家已加入房间',heroPick:'选择英雄',lanePick:'选择分路',roomFriend:'好友',busy:'忙碌中',joinedPlayer:'玩家',home:'我的',start:'进入对战',pick:'选角与模式',close:'收起',season:'S1 · 荣耀赛季',news:'公告',region:'区服',swap:'换区',smooth:'畅快',full:'爆满',normal:'一般',producer:'制作人：小脑',mail:'邮箱',set:'设置',shop:'商城',rule:'玩法说明',vs:'对手（电脑）',solo:'单人',duo:'双人分屏',online:'线上对战',glb:'真实 GLB 三视',show3d:'英雄立绘 3D',cur:'点券',dia:'钻石'},
+ 'en':{room:"Rooms",ingame:"In game",offline:"Offline",play:'Battle',playSub:'PLAY NOW',rank:'Ranked',rankSub:'RANKED',event:'Events',eventSub:'EVENTS',hero:'Heroes',skin:'Skins',bag:'Bag',friend:'Friends',noFriend:'No friends yet',stOn:'Online',stOff:'Offline',inMatch:'In match',friendList:'Friends',friendDuel:'Duel',inviteSent:'Invite sent (local demo)',delFriend:'Remove',teamTab:'Team',recentTab:'Recent',nearbyTab:'Nearby',tabEmpty:'No data',reserve:'Reserve',watch:'Spectate only',inQueue:'In queue',matchTime:'In match {m} min',dm:'DM',dmDemo:'Friend DM (local demo)',reserveMsg:'Reserved (local demo)',watchMsg:'Now spectating (local demo)',match:'Match',inviteTo:'Choose the mode to invite your friend to',inviteRankMsg:'Invited {n} to ranked (local demo)',inviteMatchMsg:'Invited {n} to matchmaking (local demo)',roomTitleRank:'Ranked room',roomTitleMatch:'Match room',roomCode:'Room',matching:'Matching',leaveRoom:'Leave',recruit:'Recruit',joinRoom:'Join',startGame:'Start',cancelMatch:'Cancel',emptySlot:'Open',you:'You',aiSlot:'Bot',invite:'Invite',invited:'Invited',joinCodePh:'Room code',recruitMsg:'Recruit posted, room {c}; waiting for teammates (local demo).',joinNotFound:'Room not found (local demo)',joinOk:'Player joined',heroPick:'Choose hero',lanePick:'Choose lane',roomFriend:'Friend',busy:'Busy',joinedPlayer:'Player',home:'Me',start:'Enter Battle',pick:'Mode & Pick',close:'Collapse',season:'S1 · Honor Season',news:'Notice',region:'Server',swap:'Switch',smooth:'Smooth',full:'Full',normal:'Normal',producer:'Producer: Xiaonao',mail:'Mail',set:'Settings',shop:'Shop',rule:'How to play',vs:'Opponent (AI)',solo:'Solo',duo:'Local 2P',online:'Online',glb:'Real GLB 3-View',show3d:'Hero Art 3D',cur:'Tickets',dia:'Diamonds',rankName:"Rank",daily:"Daily · Sign-in",dailySub:"Play 1 match to claim 20 tickets",claim:"Claim",skinC:"Custom",prep:"Loadout",team:"Team",bp:"Pass",gift:"Gift Book",hub:"Game Hub",farm:"Farm",dl:"Download",disc:"Discover",live:"Stream",chCh:"General",chMsg:"Party: Canyon (1/5)",lv:"Lv.",win1:"First win reward ready",f1:"3 Lanes · 9 Towers",f2:"Many Heroes",f3:"Local 2P",f4:"3 Languages"},
+ 'ja':{room:"ルーム",ingame:"プレイ中",offline:"オフライン",skinC:"カスタム",prep:"準備",team:"チーム",bp:"パス",gift:"ギフト帳",hub:"ゲームハブ",farm:"ファーム",dl:"ダウンロード",disc:"発見",live:"配信",chCh:"総合",chMsg:"パーティー：峡谷(1/5)",lv:"Lv.",win1:"初勝利報酬あり",f1:"3レーン・9タワー",f2:"多彩なヒーロー",f3:"ローカル2P",f4:"3言語",rankName:"段位",daily:"デイリー・ログイン",dailySub:"1戦プレイで20チケット受取",claim:"受取",play:'対戦モード',playSub:'PLAY NOW',rank:'ランク戦',rankSub:'RANKED',event:'イベント',eventSub:'EVENTS',hero:'ヒーロー',skin:'スキン',bag:'バッグ',friend:'フレンド',noFriend:'まだフレンドがいません',stOn:'オンライン',stOff:'オフライン',inMatch:'対戦中',friendList:'フレンド一覧',friendDuel:'対戦に誘う',inviteSent:'招待を送りました（ローカル）',delFriend:'削除',teamTab:'チーム',recentTab:'最近',nearbyTab:'近く',tabEmpty:'データなし',reserve:'予約',watch:'観戦のみ',inQueue:'マッチング中',matchTime:'試合開始 {m} 分',dm:'メッセージ',dmDemo:'フレンドメッセージ（ローカル）',reserveMsg:'予約済み（ローカル）',watchMsg:'観戦に参加（ローカル）',match:'マッチング',inviteTo:'招待するモードを選択',inviteRankMsg:'{n} をランクに招待しました（ローカル）',inviteMatchMsg:'{n} をマッチングに招待しました（ローカル）',roomTitleRank:'ランク戦ルーム',roomTitleMatch:'マッチルーム',roomCode:'ルーム番号',matching:'マッチング中',leaveRoom:'退出',recruit:'募集',joinRoom:'参加',startGame:'ゲーム開始',cancelMatch:'マッチ取消',emptySlot:'空き',you:'あなた',aiSlot:'AI',invite:'招待',invited:'招待済み',joinCodePh:'ルーム番号',recruitMsg:'募集を投稿しました。番号 {c}。チームメイト待ち（ローカル）',joinNotFound:'ルームが見つかりません（ローカル）',joinOk:'プレイヤーが参加',heroPick:'ヒーロー選択',lanePick:'ロール選択',roomFriend:'フレンド',busy:'対戦中',joinedPlayer:'プレイヤー',home:'マイページ',start:'対戦へ',pick:'モードと選択',close:'閉じる',season:'S1 · 栄光シーズン',news:'お知らせ',region:'サーバー',swap:'切替',smooth:'快適',full:'満員',normal:'普通',producer:'制作：小脳',mail:'メール',set:'設定',shop:'ショップ',rule:'遊び方',vs:'対戦相手（AI）',solo:'ソロ',duo:'2人分割',online:'オンライン',glb:'GLB 三面図',show3d:'立ち絵 3D',cur:'チケット',dia:'ダイヤ'},
+ 'ru':{room:"Комнаты",ingame:"В игре",offline:"Не в сети",skinC:"Костюм",prep:"Сборка",team:"Отряд",bp:"Пропуск",gift:"Книга",hub:"Хаб",farm:"Ферма",dl:"Загрузка",disc:"Обзор",live:"Стрим",chCh:"Общий",chMsg:"Отряд: Кањон 1/5",lv:"Ур.",win1:"Награда за победу",f1:"3 линии · 9 башен",f2:"Много героев",f3:"2 игрока",f4:"3 языка",rankName:"Ранг",daily:"Ежедневно: вход",dailySub:"Сыграйте 1 бой и получите 20 билетов",claim:"Получить",play:'Бой',playSub:'PLAY NOW',rank:'Рейтинг',rankSub:'RANKED',event:'События',eventSub:'EVENTS',hero:'Герои',skin:'Скины',bag:'Инвентарь',friend:'Друзья',noFriend:'Пока нет друзей',stOn:'В сети',stOff:'Не в сети',inMatch:'В бою',friendList:'Друзья',friendDuel:'Вызвать на бой',inviteSent:'Приглашение отправлено (демо)',delFriend:'Удалить',teamTab:'Команда',recentTab:'Недавние',nearbyTab:'Рядом',tabEmpty:'Нет данных',reserve:'Резерв',watch:'Только наблюдение',inQueue:'В очереди',matchTime:'В бою {m} мин',dm:'ЛС',dmDemo:'ЛС другу (демо)',reserveMsg:'Зарезервировано (демо)',watchMsg:'Наблюдение (демо)',match:'Матч',inviteTo:'Выберите режим приглашения',inviteRankMsg:'{n} приглашён в рейтинг (демо)',inviteMatchMsg:'{n} приглашён в матч (демо)',roomTitleRank:'Рейтинговая комната',roomTitleMatch:'Комната матча',roomCode:'Код',matching:'Подбор',leaveRoom:'Выйти',recruit:'Набор',joinRoom:'Войти',startGame:'Старт',cancelMatch:'Отмена',emptySlot:'Свободно',you:'Вы',aiSlot:'ИИ',invite:'Пригласить',invited:'Приглашён',joinCodePh:'Код комнаты',recruitMsg:'Объявлен набор, код {c}; ждём союзников (демо).',joinNotFound:'Комната не найдена (демо)',joinOk:'Игрок вошёл',heroPick:'Выбор героя',lanePick:'Выбор линии',roomFriend:'Друг',busy:'Занят',joinedPlayer:'Игрок',home:'Профиль',start:'В бой',pick:'Режим и выбор',close:'Свернуть',season:'S1 · Сезон чести',news:'Новости',region:'Сервер',swap:'Смена',smooth:'Гладко',full:'Полный',normal:'Обычный',producer:'Продюсер: Сяо Нао',mail:'Почта',set:'Настройки',shop:'Магазин',rule:'Как играть',vs:'Противник (ИИ)',solo:'Соло',duo:'2 игрока',online:'Онлайн',glb:'GLB 3 вида',show3d:'Арт 3D',cur:'Билеты',dia:'Алмазы'},
+ 'de':{room:"Räume",ingame:"Im Spiel",offline:"Offline",skinC:"Anpassen",prep:"Loadout",team:"Team",bp:"Pass",gift:"Geschenk",hub:"Hub",farm:"Farm",dl:"Download",disc:"Entdecken",live:"Stream",chCh:"Allgemein",chMsg:"Gruppe: Schlucht 1/5",lv:"Lv.",win1:"Siegesbelohnung",f1:"3 Lanes · 9 Türme",f2:"Viele Helden",f3:"2 Spieler",f4:"3 Sprachen",rankName:"Rang",daily:"Täglich: Anmeldung",dailySub:"1 Match spielen, 20 Tickets erhalten",claim:"Abholen",play:'Kampf',playSub:'PLAY NOW',rank:'Rangliste',rankSub:'RANKED',event:'Events',eventSub:'EVENTS',hero:'Helden',skin:'Skins',bag:'Beutel',friend:'Freunde',noFriend:'Noch keine Freunde',stOn:'Online',stOff:'Offline',inMatch:'Im Spiel',friendList:'Freunde',friendDuel:'Duell',inviteSent:'Einladung gesendet (Demo)',delFriend:'Entfernen',teamTab:'Team',recentTab:'Zuletzt',nearbyTab:'In der Nähe',tabEmpty:'Keine Daten',reserve:'Reservieren',watch:'Nur Zuschauen',inQueue:'In Warteschlange',matchTime:'Im Spiel {m} Min',dm:'Nachricht',dmDemo:'Freundnachricht (Demo)',reserveMsg:'Reserviert (Demo)',watchMsg:'Zuschauen (Demo)',match:'Match',inviteTo:'Modus für die Einladung wählen',inviteRankMsg:'{n} für Rang eingeladen (Demo)',inviteMatchMsg:'{n} für Matchmaking eingeladen (Demo)',roomTitleRank:'Rang-Raum',roomTitleMatch:'Match-Raum',roomCode:'Raum',matching:'Suche',leaveRoom:'Verlassen',recruit:'Rekrutieren',joinRoom:'Beitreten',startGame:'Start',cancelMatch:'Abbrechen',emptySlot:'Frei',you:'Du',aiSlot:'KI',invite:'Einladen',invited:'Eingeladen',joinCodePh:'Raumcode',recruitMsg:'Rekrutierung gepostet, Raum {c}; warte auf Team (Demo).',joinNotFound:'Raum nicht gefunden (Demo)',joinOk:'Spieler beigetreten',heroPick:'Held wählen',lanePick:'Lane wählen',roomFriend:'Freund',busy:'Beschäftigt',joinedPlayer:'Spieler',home:'Profil',start:'Zum Kampf',pick:'Modus & Auswahl',close:'Einklappen',season:'S1 · Ehren-Saison',news:'Hinweis',region:'Server',swap:'Server',smooth:'Glatt',full:'Voll',normal:'Normal',producer:'Produzent: Xiaonao',mail:'Post',set:'Einstellungen',shop:'Shop',rule:'Spielanleitung',vs:'Gegner (KI)',solo:'Solo',duo:'2 Spieler',online:'Online',glb:'GLB 3-Ansicht',show3d:'Art 3D',cur:'Tickets',dia:'Diamanten'},
+ 'es':{room:"Salas",ingame:"En partida",offline:"Desconectado",skinC:"Aspecto",prep:"Equipar",team:"Equipo",bp:"Pase",gift:"Libro",hub:"Hub",farm:"Granja",dl:"Descargar",disc:"Descubrir",live:"Stream",chCh:"General",chMsg:"Grupo: Cañón 1/5",lv:"Nv.",win1:"Recompensa lista",f1:"3 líneas · 9 torres",f2:"Muchos héroes",f3:"2 jugadores",f4:"3 idiomas",rankName:"Rango",daily:"Diario: inicio de sesión",dailySub:"Juega 1 partida y recibe 20 boletos",claim:"Reclamar",play:'Batalla',playSub:'PLAY NOW',rank:'Clasificatoria',rankSub:'RANKED',event:'Eventos',eventSub:'EVENTS',hero:'Héroes',skin:'Aspectos',bag:'Mochila',friend:'Amigos',noFriend:'Aún no hay amigos',stOn:'En línea',stOff:'Desconectado',inMatch:'En partida',friendList:'Amigos',friendDuel:'Duelo',inviteSent:'Invitación enviada (demo)',delFriend:'Eliminar',teamTab:'Equipo',recentTab:'Recientes',nearbyTab:'Cercanos',tabEmpty:'Sin datos',reserve:'Reservar',watch:'Solo espectador',inQueue:'En cola',matchTime:'En partida {m} min',dm:'Mensaje',dmDemo:'Mensaje amigo (demo)',reserveMsg:'Reservado (demo)',watchMsg:'Espectador (demo)',match:'Partida',inviteTo:'Elige el modo para invitar',inviteRankMsg:'{n} invitado a clasificatoria (demo)',inviteMatchMsg:'{n} invitado a partida (demo)',roomTitleRank:'Sala clasificatoria',roomTitleMatch:'Sala de partida',roomCode:'Código',matching:'Buscando',leaveRoom:'Salir',recruit:'Reclutar',joinRoom:'Unirse',startGame:'Empezar',cancelMatch:'Cancelar',emptySlot:'Libre',you:'Tú',aiSlot:'IA',invite:'Invitar',invited:'Invitado',joinCodePh:'Código de sala',recruitMsg:'Recluta publicada, sala {c}; esperando compañeros (demo).',joinNotFound:'Sala no encontrada (demo)',joinOk:'Jugador unido',heroPick:'Elegir héroe',lanePick:'Elegir carril',roomFriend:'Amigo',busy:'Ocupado',joinedPlayer:'Jugador',home:'Perfil',start:'Entrar en batalla',pick:'Modo y selección',close:'Cerrar',season:'S1 · Temporada de honor',news:'Aviso',region:'Servidor',swap:'Cambiar',smooth:'Fluido',full:'Lleno',normal:'Normal',producer:'Productor: Xiaonao',mail:'Correo',set:'Ajustes',shop:'Tienda',rule:'Cómo jugar',vs:'Rival (IA)',solo:'Solo',duo:'2 jugadores',online:'En línea',glb:'GLB 3 vistas',show3d:'Arte 3D',cur:'Boletos',dia:'Diamantes'},
+ 'ko':{room:"방 만들기",ingame:"게임 중",offline:"오프라인",skinC:"커스텀",prep:"장비",team:"팀",bp:"패스",gift:"선물함",hub:"게임 허브",farm:"농장",dl:"다운로드",disc:"발견",live:"방송",chCh:"전체",chMsg:"파티: 협곡 1/5",lv:"Lv.",win1:"첫 승 보상",f1:"3레인 · 9타워",f2:"다양한 영웅",f3:"2인 로컬",f4:"3개 언어",rankName:"랭크",daily:"일일 · 출석",dailySub:"1경기 완료 시 20 티켓",claim:"받기",play:'대전 모드',playSub:'PLAY NOW',rank:'랭크전',rankSub:'RANKED',event:'이벤트 센터',eventSub:'EVENTS',hero:'영웅',skin:'스킨',bag:'가방',friend:'친구',noFriend:'친구가 아직 없습니다',stOn:'온라인',stOff:'오프라인',inMatch:'게임 중',friendList:'친구 목록',friendDuel:'대전 초대',inviteSent:'초대를 보냈습니다 (로컬)',delFriend:'삭제',teamTab:'팀',recentTab:'최근',nearbyTab:'주변',tabEmpty:'데이터 없음',reserve:'예약',watch:'관전만',inQueue:'대기열',matchTime:'경기 시작 {m}분',dm:'쪽지',dmDemo:'친구 쪽지 (로컬)',reserveMsg:'예약됨 (로컬)',watchMsg:'관전 참여 (로컬)',match:'매칭',inviteTo:'초대할 모드 선택',inviteRankMsg:'{n}을(를) 랭크에 초대했습니다 (로컬)',inviteMatchMsg:'{n}을(를) 매칭에 초대했습니다 (로컬)',roomTitleRank:'랭크전 방',roomTitleMatch:'매칭 방',roomCode:'방번호',matching:'매칭 중',leaveRoom:'나가기',recruit:'모집',joinRoom:'참가',startGame:'게임 시작',cancelMatch:'취소',emptySlot:'빈자리',you:'나',aiSlot:'AI',invite:'초대',invited:'초대됨',joinCodePh:'방번호',recruitMsg:'모집을 게시했습니다. 방 {c}; 팀원 대기 중 (로컬)',joinNotFound:'방을 찾을 수 없습니다 (로컬)',joinOk:'플레이어 참가',heroPick:'영웅 선택',lanePick:'포지션 선택',roomFriend:'친구',busy:'게임 중',joinedPlayer:'플레이어',home:'내 정보',start:'대전 시작',pick:'모드와 선택',close:'접기',season:'S1 · 영광 시즌',news:'공지',region:'서버',swap:'변경',smooth:'쾌적',full:'만원',normal:'일반',producer:'제작자: 샤오나오',mail:'우편',set:'설정',shop:'상점',rule:'게임 방법',vs:'상대 (AI)',solo:'솔로',duo:'2인 분할',online:'온라인',glb:'GLB 3면도',show3d:'일러스트 3D',cur:'티켓',dia:'다이아'},
+ 'fr':{room:"Salons",ingame:"En jeu",offline:"Hors ligne",skinC:"Apparence",prep:"Équipement",team:"Équipe",bp:"Passe",gift:"Carnet",hub:"Hub",farm:"Ferme",dl:"Télécharger",disc:"Découvrir",live:"Stream",chCh:"Général",chMsg:"Groupe : Canyon 1/5",lv:"Nv.",win1:"Récompense prête",f1:"3 voies · 9 tours",f2:"Nombreux héros",f3:"2 joueurs",f4:"3 langues",rankName:"Rang",daily:"Quotidien : connexion",dailySub:"Jouez 1 partie pour 20 tickets",claim:"Récupérer",play:'Bataille',playSub:'PLAY NOW',rank:'Classé',rankSub:'RANKED',event:'Événements',eventSub:'EVENTS',hero:'Héros',skin:'Skins',bag:'Sac',friend:'Amis',noFriend:'Pas d’amis pour l’instant',stOn:'En ligne',stOff:'Hors ligne',inMatch:'En partie',friendList:'Amis',friendDuel:'Défi',inviteSent:'Invitation envoyée (démo)',delFriend:'Retirer',teamTab:'Équipe',recentTab:'Récents',nearbyTab:'Proches',tabEmpty:'Aucune donnée',reserve:'Réserver',watch:'Spectateur seul',inQueue:'En file',matchTime:'En partie {m} min',dm:'Message',dmDemo:'Message ami (démo)',reserveMsg:'Réservé (démo)',watchMsg:'Spectateur (démo)',match:'Match',inviteTo:'Choisir le mode d’invitation',inviteRankMsg:'{n} invité en classé (démo)',inviteMatchMsg:'{n} invité en match (démo)',roomTitleRank:'Salon classé',roomTitleMatch:'Salon de match',roomCode:'Code',matching:'Recherche',leaveRoom:'Quitter',recruit:'Recruter',joinRoom:'Rejoindre',startGame:'Jouer',cancelMatch:'Annuler',emptySlot:'Libre',you:'Vous',aiSlot:'IA',invite:'Inviter',invited:'Invité',joinCodePh:'Code du salon',recruitMsg:'Recrutement publié, salon {c}; attente des coéquipiers (démo).',joinNotFound:'Salon introuvable (démo)',joinOk:'Joueur rejoint',heroPick:'Choisir héros',lanePick:'Choisir voie',roomFriend:'Ami',busy:'Occupé',joinedPlayer:'Joueur',home:'Profil',start:'Entrer en bataille',pick:'Mode et sélection',close:'Réduire',season:'S1 · Saison d’honneur',news:'Avis',region:'Serveur',swap:'Changer',smooth:'Fluide',full:'Complet',normal:'Normal',producer:'Producteur: Xiaonao',mail:'Courrier',set:'Réglages',shop:'Boutique',rule:'Comment jouer',vs:'Adversaire (IA)',solo:'Solo',duo:'2 joueurs',online:'En ligne',glb:'GLB 3 vues',show3d:'Art 3D',cur:'Tickets',dia:'Diamants'}
  };
  function lang(){
   var raw='';
@@ -9071,6 +9177,7 @@ if(document.readyState!=='loading')setTimeout(addNav,1700);else document.addEven
   return T[l]?l:'zh-TW';
  }
  var L=lang(),S=T[L];
+ window.__gvdLobbyT=T;window.__gvdLobbyLang=lang;
  window.GVD_S=S;
  var FB={'zh-TW':'意見反饋','zh-CN':'意见反馈','en':'Feedback','ja':'ご意見・要望','ru':'Обратная связь','de':'Feedback','es':'Comentarios','ko':'피드백','fr':'Commentaire'};
  S.fb=S.fb||FB[L]||FB['zh-TW'];
@@ -9114,10 +9221,19 @@ if(document.readyState!=='loading')setTimeout(addNav,1700);else document.addEven
 #gvdL2 .gvd-l2-region label{flex:0 0 56px;font-size:12px;color:#bcd9e6;letter-spacing:.08em}
 #gvdL2 .gvd-l2-region select{flex:1;padding:9px 10px;border-radius:11px;border:1px solid rgba(150,205,255,.3);background:#0b141d;color:#fff;font:inherit}
 #gvdL2 .gvd-l2-region .svr{font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px;white-space:nowrap}
-#gvdL2RegionBar{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;z-index:9;margin:0!important;gap:8px;background:#081220c4;border:1px solid #6fa6b855;border-radius:999px;padding:5px 12px;backdrop-filter:blur(6px)}
+#gvdL2RegionBar{position:absolute;left:50%;transform:translateX(-50%);bottom:210px;z-index:9;margin:0!important;gap:8px;background:#081220c4;border:1px solid #6fa6b855;border-radius:999px;padding:5px 12px;backdrop-filter:blur(6px)}
 #gvdL2RegionBar label{flex:0 0 auto}
 #gvdL2RegionBar select{flex:0 1 auto;padding:6px 10px;border-radius:9px}
-@media(max-width:650px){#gvdL2RegionBar{bottom:138px}}
+@media(max-width:650px){#gvdL2RegionBar{bottom:198px}}
+/* 換區白色小鈕 */
+#gvdL2RegionBar .region-swap{flex:0 0 auto;background:#fff;color:#16232e;border:0;border-radius:999px;padding:6px 13px;font-size:11px;font-weight:800;letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+#gvdL2RegionBar .region-swap:active{background:#e8f2ff}
+/* 開始遊戲 金色扁長六邊形主鈕 */
+#gvdL2Start{position:absolute;left:50%;transform:translateX(-50%);bottom:161px;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:300px;padding:9px 50px 8px!important;cursor:pointer;border:0;background:linear-gradient(180deg,#ffedb2 0%,#f4c861 36%,#cb942f 72%,#9a6a1c 100%);clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,28px 100%,0 50%);filter:drop-shadow(0 12px 20px #000c);color:#2a1c05}
+#gvdL2Start .sh-cn{font-size:22px;font-weight:900;letter-spacing:.24em;text-indent:.24em;line-height:1}
+#gvdL2Start .sh-en{font-size:10px;font-weight:800;letter-spacing:.36em;text-indent:.36em;opacity:.76;line-height:1}
+#gvdL2Start:active{filter:drop-shadow(0 8px 14px #000a) brightness(1.08)}
+@media(max-width:650px){#gvdL2Start{min-width:256px;bottom:150px;padding:8px 40px 7px!important}#gvdL2Start .sh-cn{font-size:19px}}
 #gvdL2 .cta{margin:12px 12px 0;height:52px;border-radius:14px;border:1px solid #ffe9b0;background:linear-gradient(120deg,#8a5c1c,#e9c471 45%,#ffefc0 60%,#c59a3f);color:#20160a;font-size:16px;font-weight:900;letter-spacing:.16em;box-shadow:0 10px 26px #00000066,0 0 0 1px #00000022 inset}
 #gvdL2 .nav{margin-top:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0a1120aa,#070c18);border-top:1px solid #ffffff14}
 #gvdL2 .nav .n{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:10px;color:#a9c2d8;font-size:10px;font-weight:700}
@@ -9256,7 +9372,7 @@ if(document.readyState!=='loading')setTimeout(addNav,1700);else document.addEven
  #gvdL2duel .gem{width:38px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#ffe9b0}
 
  /* 聊天條 + 底部導航 */
- #gvdL2win{display:block!important;bottom:172px}
+ #gvdL2win{display:block!important;top:58px;bottom:auto!important}
  #gvdL2rc .r .txt{display:none!important}
  #gvdL2rc .r:not(.hasimg){background:linear-gradient(150deg,#1b2740,#0a1322 70%)}
  #gvdL2rc .r:not(.hasimg) .tg{background:none;width:100%;font-size:11px}
@@ -9274,7 +9390,7 @@ if(document.readyState!=='loading')setTimeout(addNav,1700);else document.addEven
  #gvdL2duel{bottom:86px}
  #gvdL2chat{bottom:92px}
  #gvdL2 .nav{height:66px}
- #gvdL2win{bottom:150px}
+ #gvdL2win{bottom:auto}
 
  #gvdL2chat{display:flex;position:absolute;left:12px;bottom:72px;z-index:8;align-items:center;gap:6px;font-size:10px;color:#cfe4f7;background:#05070da8;border:1px solid #ffffff1a;border-radius:8px;padding:5px 9px;max-width:46vw}
  #gvdL2chat .ch{background:#2b7bd6;color:#fff;border-radius:5px;padding:2px 6px;font-weight:800;font-size:9px}
@@ -9288,7 +9404,6 @@ if(document.readyState!=='loading')setTimeout(addNav,1700);else document.addEven
  #gvdL2 .v video.p{display:none!important}
  #gvdL2 .v video.w{display:block!important;object-fit:cover}
  #gvdL2rc .r .txt{display:none!important}
- #gvdL2win{bottom:154px!important}
 }
 
 /* 功能面板（開房間等）：改為不透明淺色卡片，深色大廳上一眼看清、字不糊 */
@@ -9304,13 +9419,15 @@ if(document.readyState!=='loading')setTimeout(addNav,1700);else document.addEven
 body.gvdL2on #rot{display:none!important}
 /* 大廳狀態：對局專用浮層與畫布不攔截觸控 */
 body.gvdL2on #c{pointer-events:none!important}
-body.gvdL2on #shopb,body.gvdL2on #shopb2,body.gvdL2on #shop,body.gvdL2on #shop2,body.gvdL2on #opp0,body.gvdL2on #opp1,body.gvdL2on #ctls,body.gvdL2on #extraTop,body.gvdL2on #extraBottom,body.gvdL2on #extraBottom2,body.gvdL2on .g{display:none!important}
+body.gvdL2on #shopb,body.gvdL2on #shopb2,body.gvdL2on #shop,body.gvdL2on #shop2,body.gvdL2on #opp0,body.gvdL2on #opp1,body.gvdL2on #ctls,body.gvdL2on #extraTop,body.gvdL2on #extraBottom,body.gvdL2on #extraBottom2,body.gvdL2on .g,body.gvdL2on #gvdChatToggle,body.gvdL2on #gvdChatBar,body.gvdL2on #gvdChatFeed{display:none!important}
 #gvdL2 .grad{pointer-events:none!important}
 body.gvdL2on #gvdL2sheet .l2btn{font-size:initial!important;color:inherit!important;width:auto;height:auto}
+body.gvdPickOn #gvdL2 .top{display:none!important}
 #gvdL2 .nav .n .l2btn{flex-direction:column;gap:3px}
 /* 底部抽屜 */
-#gvdL2sheet{position:fixed;left:0;right:0;bottom:0;z-index:10040;max-height:82vh;transform:translateY(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);background:linear-gradient(180deg,#0d1830fa,#070d1c);border-radius:20px 20px 0 0;border-top:1px solid #e8ca7866;box-shadow:0 -18px 50px #000a;display:flex;flex-direction:column;color:#e8f4ff}
-#gvdL2sheet.show{transform:translateY(0)}
+#gvdL2sheet{position:fixed;inset:0;z-index:10040;max-height:100vh;transform:none;opacity:0;pointer-events:none;transition:opacity .25s ease;background:linear-gradient(180deg,#0d1830d9,#070d1cf2);border-radius:0;border-top:0;box-shadow:0 -18px 50px #000a;display:flex;flex-direction:column;color:#e8f4ff}
+#gvdL2sheet.show{opacity:1;pointer-events:auto;transform:none}
+#gvdL2sheet .hd .bar{display:none}
 #gvdL2sheet .hd{display:flex;align-items:center;gap:8px;padding:10px 14px 6px}
 #gvdL2sheet .hd .bar{width:38px;height:4px;border-radius:3px;background:#ffffff33;position:absolute;left:50%;transform:translateX(-50%);top:6px}
 #gvdL2sheet .hd b{font-size:14px;letter-spacing:.06em;color:#ffe3a6}
@@ -9341,7 +9458,7 @@ body.gvdL2on #gvdL2sheet .l2btn{font-size:initial!important;color:inherit!import
 #gvdL2sheet #onlineBox input{background:#0a1422;border:1px solid #ffffff26;color:#e8f4ff;border-radius:8px}
 #gvdL2sheet #onlineBox button{border:1px solid #ffffff2e;background:#ffffff12;color:#dbeafa;border-radius:9px;padding:6px 12px;font-size:11px;font-weight:800}
 
-#gvdL2mask{position:fixed;inset:0;background:#000a;z-index:10030;opacity:0;pointer-events:none;transition:opacity .25s}
+#gvdL2mask{position:fixed;inset:0;background:transparent;z-index:10030;opacity:0;pointer-events:none;transition:opacity .25s}
 #gvdL2mask.show{opacity:1;pointer-events:auto}
 @media (min-aspect-ratio:1/1), (min-width:1px){
  #gvdL2{flex-direction:row;height:100vh;min-height:0;overflow:hidden}
@@ -9379,7 +9496,7 @@ body.gvdL2on #gvdL2sheet .l2btn{font-size:initial!important;color:inherit!import
   var root=el('div'); root.id='gvdL2';
 
   var v=el('div','v');
-  v.innerHTML='<video id="gvdL2vid" class="p" autoplay muted loop playsinline preload="auto" poster="./assets/lobby/poster.jpg"><source src="./assets/lobby/lobby.mp4" type="video/mp4"></video><video id="gvdL2vidw" class="w" autoplay loop playsinline preload="auto" poster="./assets/lobby/poster_wide.jpg"><source src="./assets/lobby/lobby_wide.mp4" type="video/mp4"></video><div class="grad"></div>';
+  v.innerHTML='<video id="gvdL2vid" class="p" autoplay muted loop playsinline preload="auto" poster="./poster.jpg"><source src="./lobby.mp4" type="video/mp4"></video><video id="gvdL2vidw" class="w" autoplay loop playsinline preload="auto" poster="./poster_wide.jpg"><source src="./lobby_wide.mp4" type="video/mp4"></video><div class="grad"></div>';
   var top=el('div','top');
   var pf={};try{pf=JSON.parse(localStorage.getItem('gvd_profile')||'{}')||{};}catch(e){}
   var nm=(pf.name||'召喚師');
@@ -9388,7 +9505,7 @@ body.gvdL2on #gvdL2sheet .l2btn{font-size:initial!important;color:inherit!import
    '<div class="lvl"><b></b><div class="eb"><i></i></div></div>'+
    '<div class="topx"><span id="gvdTopNews" style="cursor:pointer"></span></div>'+
    '<div class="cur"><div class="pill">🪙 <b>26426</b></div><div class="pill">💎 <b id="gvdL2dia">0</b></div><div class="pill">🎫 <b id="gvdL2cur">0</b></div></div>'+
-   '<div class="trow"><div class="t">🏅<span class="dot"></span></div><div class="t">🏆</div><div class="t" id="gvdL2tFriend">👥</div><div class="t" id="gvdL2tMail">✉</div></div>';
+   '<div class="trow"><div class="t">🏅<span class="dot"></span></div><div class="t" id="gvdL2tRank" style="cursor:pointer">⚔️</div><div class="t" id="gvdL2tFriend">👥</div><div class="t" id="gvdL2tMail">✉</div></div>';
   TX(top.querySelector('.nm'),nm);
   var rankTxt='';
   try{
@@ -9510,11 +9627,13 @@ body.gvdL2on #gvdL2sheet .l2btn{font-size:initial!important;color:inherit!import
     var cur=Number(localProfile.region||1);
     var opts='';for(var i=1;i<=100;i++){opts+='<option value="'+i+'"'+(i===cur?' selected':'')+'>'+(S.region||'區服')+' '+i+'</option>'}
     var bar=el('div','gvd-l2-region');
-    bar.innerHTML='<label></label><select id="'+selId+'">'+opts+'</select><span class="svr svr-'+l2SvrState(cur)+'" id="'+tagId+'"></span>';
+    bar.innerHTML='<label></label><select id="'+selId+'">'+opts+'</select><button type="button" class="region-swap"></button><span class="svr svr-'+l2SvrState(cur)+'" id="'+tagId+'"></span>';
     TX(bar.querySelector('label'),S.region||'區服');
+    var swap=bar.querySelector('.region-swap');TX(swap,(S&&S.swap)||'換區');
     var tag=bar.querySelector('#'+tagId);tag.textContent=l2SvrLabel(l2SvrState(cur));
     var sel=bar.querySelector('#'+selId);
     sel.onchange=function(){localProfile.region=+sel.value;if(typeof saveProfile==='function')saveProfile();syncRegionBars();};
+    swap.onclick=function(){try{sel.focus();if(sel.showPicker)sel.showPicker();else sel.click();}catch(e){sel.click();}};
     return bar;
   }
   // 區服列僅置於大廳「開始遊戲」對戰條上方
@@ -9551,8 +9670,10 @@ body.gvdL2on #gvdL2sheet .l2btn{font-size:initial!important;color:inherit!import
   var moreBtn=el('button','more','›'); fr.appendChild(moreBtn);
   moreBtn.addEventListener('click',function(){if(window.gvdOpenFriendList)window.gvdOpenFriendList();else{var b=document.getElementById('friendsBtn');if(b)b.click();}});
   // 右上角圓形好友圖示 → 正常新增好友介面
-  var tF=document.getElementById('gvdL2tFriend');
+  var tF=top.querySelector('#gvdL2tFriend');
   if(tF){tF.style.cursor='pointer';tF.addEventListener('click',function(){var b=document.getElementById('friendsBtn');if(b)b.click();});}
+  var tR=top.querySelector('#gvdL2tRank');
+  if(tR){tR.addEventListener('click',function(){var sh=document.getElementById('gvdL2sheet');var m=document.getElementById('gvdL2mask');if(sh)sh.classList.add('show');if(m)m.classList.add('show');document.body.classList.add('gvdPickOn');});}
 
   var rc=el('div'); rc.id='gvdL2rc';
   function rcard(icon,label,th,onclick){
@@ -9608,7 +9729,12 @@ body.gvdL2on #gvdL2sheet .l2btn{font-size:initial!important;color:inherit!import
   TX(winBar,S.win1||'');
 
   root.appendChild(v); root.appendChild(rightCol); root.appendChild(fr); root.appendChild(rc);
-  root.appendChild(duel); root.appendChild(regionBar); root.appendChild(chat); root.appendChild(winBar); root.appendChild(nav);
+  var startBtn=el('button','start-hero'); startBtn.id='gvdL2Start';
+  startBtn.innerHTML='<span class="sh-cn"></span><span class="sh-en">START GAME</span>';
+  TX(startBtn.querySelector('.sh-cn'),S.startGame||'開始遊戲');
+  startBtn.addEventListener('click',function(){sheetOpen&&sheetOpen();});
+  // 區服列與主開始鈕已搬到獨立開始畫面，大廳不再掛載；其餘區塊還原
+  root.appendChild(duel); root.appendChild(chat); root.appendChild(winBar); root.appendChild(nav);
   c.appendChild(root);
   c.classList.add('gvdL2');
   document.body.classList.add('gvdL2on');
@@ -9649,8 +9775,8 @@ body.gvdL2on #gvdL2sheet .l2btn{font-size:initial!important;color:inherit!import
   // 原本 details 是匿名，找一下
   var det=c.querySelector('details'); if(det&&!det.parentNode.closest('#gvdL2sheet')) bd.appendChild(det);
 
-  function openSheet(){mask.classList.add('show');sheet.classList.add('show');}
-  function closeSheet(){mask.classList.remove('show');sheet.classList.remove('show');}
+  function openSheet(){mask.classList.add('show');sheet.classList.add('show');document.body.classList.add('gvdPickOn');}
+  function closeSheet(){mask.classList.remove('show');sheet.classList.remove('show');document.body.classList.remove('gvdPickOn');}
   sheetOpen=openSheet;
   closeBtn.addEventListener('click',closeSheet); mask.addEventListener('click',closeSheet);
   document.body.appendChild(mask); document.body.appendChild(sheet);
@@ -9985,6 +10111,7 @@ var REV={};
 for(var k0 in D){if(!D.hasOwnProperty(k0))continue;var e0=D[k0][0];if(e0)REV[e0.trim()]=k0}
 function applyNode(n){
   if(n.nodeType!==3)return;
+  var __p=n.parentElement;if(__p&&__p.closest&&__p.closest('[data-no-i18n]'))return;
   var l=lang();
   if(l==='eo'){
     var c0=(n.nodeValue||'').trim();
