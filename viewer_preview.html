@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>3D Preview</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d1020;color:#e8ecff;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;overflow:hidden}
+  #c{display:block;width:100%;height:100%}
+  .panel{position:fixed;background:rgba(18,22,42,.86);border:1px solid rgba(120,140,255,.3);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.7;backdrop-filter:blur(6px)}
+  #hud{left:12px;top:12px;width:280px;max-height:calc(100% - 40px);overflow:auto}
+  #hud h1{margin:0 0 6px;font-size:13px;color:#9fb0ff;letter-spacing:.5px}
+  #hud .k{color:#7d8bb8}
+  #hud .v{color:#ffd479;font-weight:700}
+  #ops{right:12px;top:12px;display:flex;flex-direction:column;gap:6px;width:160px}
+  #ops button,#hud select{background:#1b2140;color:#dfe6ff;border:1px solid rgba(130,150,255,.35);border-radius:7px;padding:6px 8px;font-size:12px;cursor:pointer}
+  #ops button:hover{background:#26305a}
+  #ops button.on{background:#3a4a92;border-color:#8ea2ff}
+  #drop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);font-size:12px;color:#8b97c4;background:rgba(18,22,42,.8);border:1px dashed rgba(120,140,255,.4);border-radius:10px;padding:8px 16px;cursor:pointer;max-width:90%}
+  #drop.hot{color:#ffd479;border-color:#ffd479}
+  #log{position:fixed;left:12px;bottom:12px;width:300px;max-height:110px;overflow:auto;font-size:11px;color:#7f8ab0}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="panel" id="hud">
+  <h1 data-k="title">3D 預覽 · 僅靜態展示</h1>
+  <div><span class="k" data-k="k_model">模型：</span><span class="v" id="mName">—</span></div>
+  <div><span class="k" data-k="k_tri">三角面：</span><span class="v" id="mTri">—</span></div>
+  <div><span class="k" data-k="k_mesh">網格 / 節點：</span><span class="v" id="mMesh">—</span></div>
+  <div><span class="k" data-k="k_mat">材質 / 貼圖：</span><span class="v" id="mMat">—</span></div>
+  <div><span class="k" data-k="k_h">高度：</span><span class="v" id="mH">—</span></div>
+  <div><span class="k" data-k="k_foot">腳底 Y：</span><span class="v" id="mFoot">—</span></div>
+  <div><span class="k" data-k="k_dir">朝向：</span><span class="v" id="mDir">—</span></div>
+  <div><span class="k" data-k="k_glow">發光件：</span><span class="v" id="mGlow">—</span></div>
+  <div><span class="k">FPS：</span><span class="v" id="mFps">—</span></div>
+  <div style="margin-top:6px"><span class="k" data-k="k_switch">切換：</span></div>
+  <select id="sel" style="width:100%;margin-top:4px"></select>
+</div>
+
+<div class="panel" id="ops">
+  <button data-v="front" class="on" data-k="v_front">正面</button>
+  <button data-v="side" data-k="v_side">側面</button>
+  <button data-v="back" data-k="v_back">背面</button>
+  <button data-v="iso" data-k="v_iso">斜 45°</button>
+  <button id="btnWire" data-k="b_wire">線框模式</button>
+  <button id="btnSpin" data-k="b_spin">自動旋轉</button>
+  <button id="btnGround" class="on" data-k="b_ground">顯示地面</button>
+  <button id="btnDS" class="on" data-k="b_ds">雙面材質</button>
+</div>
+
+<div id="drop" data-k="drop">把 GLB 拖進來（例如 angela_sanctum.glb）／或點擊選擇檔案</div>
+<input type="file" id="file" accept=".glb" style="display:none">
+<div id="log"></div>
+
+<script src="./three.min.js"></script>
+<script src="./GLTFLoader.js"></script>
+<script>
+/* ============== 八語字典（繁／簡／英／日／俄／德／西／法）============== */
+var I18N={
+ 'zh-TW':{title:'3D 預覽 · 僅靜態展示',k_model:'模型：',k_tri:'三角面：',k_mesh:'網格 / 節點：',k_mat:'材質 / 貼圖：',k_h:'高度：',k_foot:'腳底 Y：',k_dir:'朝向：',k_glow:'發光件：',k_switch:'切換：',v_front:'正面',v_side:'側面',v_back:'背面',v_iso:'斜 45°',b_wire:'線框模式',b_spin:'自動旋轉',b_ground:'顯示地面',b_ds:'雙面材質',drop:'把 GLB 拖進來（例如 angela_sanctum.glb）／或點擊選擇檔案',ok:'（≤6000 ✅）',over:'（超標 ⚠️）',none:'無',grounded:'已貼地校正',loading:'載入中…',loadingModel:'載入',done:'完成',fail:'載入失敗',list:'清單',items:'款，預設'},
+ 'zh-CN':{title:'3D 预览 · 仅静态展示',k_model:'模型：',k_tri:'三角面：',k_mesh:'网格 / 节点：',k_mat:'材质 / 贴图：',k_h:'高度：',k_foot:'脚底 Y：',k_dir:'朝向：',k_glow:'发光件：',k_switch:'切换：',v_front:'正面',v_side:'侧面',v_back:'背面',v_iso:'斜 45°',b_wire:'线框模式',b_spin:'自动旋转',b_ground:'显示地面',b_ds:'双面材质',drop:'把 GLB 拖进来（例如 angela_sanctum.glb）／或点击选择文件',ok:'（≤6000 ✅）',over:'（超标 ⚠️）',none:'无',grounded:'已贴地校正',loading:'加载中…',loadingModel:'加载',done:'完成',fail:'加载失败',list:'清单',items:'款，默认'},
+ en:{title:'3D Preview · Static Display Only',k_model:'Model:',k_tri:'Triangles:',k_mesh:'Meshes / Nodes:',k_mat:'Materials / Textures:',k_h:'Height:',k_foot:'Feet Y:',k_dir:'Facing:',k_glow:'Emissive parts:',k_switch:'Switch:',v_front:'Front',v_side:'Side',v_back:'Back',v_iso:'Iso 45°',b_wire:'Wireframe',b_spin:'Auto Rotate',b_ground:'Show Ground',b_ds:'Double Sided',drop:'Drop a GLB here (e.g. angela_sanctum.glb) / or click to choose a file',ok:'(≤6000 ✅)',over:'(Over budget ⚠️)',none:'None',grounded:'snapped to ground',loading:'loading…',loadingModel:'Loading',done:'done',fail:'load failed',list:'List',items:'skins, default'},
+ ja:{title:'3Dプレビュー・静止表示のみ',k_model:'モデル：',k_tri:'三角形数：',k_mesh:'メッシュ / ノード：',k_mat:'マテリアル / テクスチャ：',k_h:'高さ：',k_foot:'足元 Y：',k_dir:'向き：',k_glow:'発光パーツ：',k_switch:'切替：',v_front:'正面',v_side:'側面',v_back:'背面',v_iso:'斜め 45°',b_wire:'ワイヤーフレーム',b_spin:'自動回転',b_ground:'地面を表示',b_ds:'両面マテリアル',drop:'GLB をここにドロップ（例 angela_sanctum.glb）／クリックでファイル選択',ok:'（≤6000 ✅）',over:'（上限超過 ⚠️）',none:'なし',grounded:'接地済み',loading:'読み込み中…',loadingModel:'読み込み',done:'完了',fail:'読み込み失敗',list:'リスト',items:'種、既定'},
+ ru:{title:'3D-просмотр · только статичный показ',k_model:'Модель:',k_tri:'Треугольники:',k_mesh:'Меши / узлы:',k_mat:'Материалы / текстуры:',k_h:'Высота:',k_foot:'Y ступней:',k_dir:'Направление:',k_glow:'Светящиеся части:',k_switch:'Переключить:',v_front:'Спереди',v_side:'Сбоку',v_back:'Сзади',v_iso:'Изометрия 45°',b_wire:'Каркас',b_spin:'Авто-вращение',b_ground:'Показать пол',b_ds:'Двусторонний',drop:'Перетащите GLB сюда (напр. angela_sanctum.glb) / или нажмите для выбора файла',ok:'(≤6000 ✅)',over:'(превышен лимит ⚠️)',none:'нет',grounded:'привязано к полу',loading:'загрузка…',loadingModel:'Загрузка',done:'готово',fail:'ошибка загрузки',list:'Список',items:'скинов, по умолчанию'},
+ de:{title:'3D-Vorschau · nur statische Anzeige',k_model:'Modell:',k_tri:'Dreiecke:',k_mesh:'Meshes / Knoten:',k_mat:'Materialien / Texturen:',k_h:'Höhe:',k_foot:'Fuß-Y:',k_dir:'Ausrichtung:',k_glow:'Leuchtteile:',k_switch:'Wechseln:',v_front:'Vorne',v_side:'Seite',v_back:'Hinten',v_iso:'Iso 45°',b_wire:'Drahtgitter',b_spin:'Auto-Rotation',b_ground:'Boden zeigen',b_ds:'Beidseitig',drop:'GLB hierher ziehen (z. B. angela_sanctum.glb) / oder klicken zum Auswählen',ok:'(≤6000 ✅)',over:'(über Limit ⚠️)',none:'keine',grounded:'auf Boden gesetzt',loading:'lädt…',loadingModel:'Lade',done:'fertig',fail:'Laden fehlgeschlagen',list:'Liste',items:'Skins, Standard'},
+ es:{title:'Vista 3D · solo visualización estática',k_model:'Modelo:',k_tri:'Triángulos:',k_mesh:'Mallas / nodos:',k_mat:'Materiales / texturas:',k_h:'Altura:',k_foot:'Y de pies:',k_dir:'Orientación:',k_glow:'Piezas emisivas:',k_switch:'Cambiar:',v_front:'Frente',v_side:'Lateral',v_back:'Atrás',v_iso:'Iso 45°',b_wire:'Malla alámbrica',b_spin:'Rotación auto',b_ground:'Mostrar suelo',b_ds:'Doble cara',drop:'Arrastra un GLB aquí (p. ej. angela_sanctum.glb) / o haz clic para elegir un archivo',ok:'(≤6000 ✅)',over:'(excede el límite ⚠️)',none:'ninguna',grounded:'ajustado al suelo',loading:'cargando…',loadingModel:'Cargando',done:'listo',fail:'error de carga',list:'Lista',items:'skins, predeterminado'},
+ fr:{title:'Aperçu 3D · affichage statique uniquement',k_model:'Modèle :',k_tri:'Triangles :',k_mesh:'Maillages / nœuds :',k_mat:'Matériaux / textures :',k_h:'Hauteur :',k_foot:'Y des pieds :',k_dir:'Orientation :',k_glow:'Pièces émissives :',k_switch:'Changer :',v_front:'Face',v_side:'Profil',v_back:'Dos',v_iso:'Iso 45°',b_wire:'Fil de fer',b_spin:'Rotation auto',b_ground:'Afficher le sol',b_ds:'Double face',drop:'Déposez un GLB ici (ex. angela_sanctum.glb) / ou cliquez pour choisir un fichier',ok:'(≤6000 ✅)',over:'(limite dépassée ⚠️)',none:'aucune',grounded:'aligné au sol',loading:'chargement…',loadingModel:'Chargement',done:'terminé',fail:'échec du chargement',list:'Liste',items:'skins, par défaut'}
+};
+var langs=['zh-TW','zh-CN','en','ja','ru','de','es','fr'];
+var q=new URLSearchParams(location.search);
+var lang=q.get('lang')||'zh-TW';
+if(langs.indexOf(lang)<0)lang='zh-TW';
+var T=I18N[lang];
+(function(){
+  document.documentElement.lang={'zh-TW':'zh-Hant','zh-CN':'zh-Hans'}[lang]||lang;
+  document.title={'zh-TW':'峽谷對決 · 3D 模型預覽','zh-CN':'峡谷对决 · 3D 模型预览','en':'Arena Clash · 3D Model Preview','ja':'アリーナクラッシュ・3Dモデルプレビュー','ru':'Arena Clash · 3D-просмотр модели','de':'Arena Clash · 3D-Modellvorschau','es':'Arena Clash · Vista previa 3D','fr':'Arena Clash · Aperçu 3D'}[lang];
+  document.querySelectorAll('[data-k]').forEach(el=>{var k=el.getAttribute('data-k');if(T[k])el.textContent=T[k];});
+})();
+var log=function(s){var el=document.getElementById('log');el.innerHTML+=s+'<br>';el.scrollTop=el.scrollHeight;};
+var canvas=document.getElementById('c');
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+var scene=new THREE.Scene();scene.background=new THREE.Color(0x0d1020);scene.fog=new THREE.Fog(0x0d1020,6,18);
+var camera=new THREE.PerspectiveCamera(35,1,0.1,200);
+scene.add(new THREE.HemisphereLight(0xcfe0ff,0x1a1526,0.55));
+var keyL=new THREE.DirectionalLight(0xffffff,1.15);keyL.position.set(3,5,4);scene.add(keyL);
+var fillL=new THREE.DirectionalLight(0x8fa8ff,0.5);fillL.position.set(-4,2.5,2);scene.add(fillL);
+var rimL=new THREE.DirectionalLight(0xffd479,0.6);rimL.position.set(-1,3.5,-5);scene.add(rimL);
+var ground=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshStandardMaterial({color:0x1a2038,roughness:.9,metalness:.1}));
+ground.rotation.x=-Math.PI/2;scene.add(ground);
+var grid=new THREE.GridHelper(8,16,0x2b3b6b,0x1d2a4c);grid.position.y=0.001;scene.add(grid);
+var shadow=new THREE.Mesh(new THREE.CircleGeometry(0.5,32),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.35}));
+shadow.rotation.x=-Math.PI/2;shadow.position.y=0.002;scene.add(shadow);
+
+var model=null,spin=false,wire=false,groundOn=true,dsOn=true;
+var views={front:{az:Math.PI/2,el:6},side:{az:0,el:6},back:{az:-Math.PI/2,el:6},iso:{az:Math.PI/2+0.65,el:12}};
+var az=views.iso.az,el=views.iso.el,dist=3.2,targetY=0.9;
+function resize(){var w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+function updateCam(){var rr=dist*Math.cos(el*Math.PI/180);camera.position.set(Math.sin(az)*rr,targetY+dist*Math.sin(el*Math.PI/180),Math.cos(az)*rr);camera.lookAt(0,targetY,0);}
+updateCam();
+var dragging=false,px=0,py=0;
+canvas.addEventListener('pointerdown',function(e){dragging=true;px=e.clientX;py=e.clientY;});
+addEventListener('pointerup',function(){dragging=false;});
+addEventListener('pointermove',function(e){if(!dragging)return;az-=(e.clientX-px)*0.008;el=Math.max(-10,Math.min(60,el+(e.clientY-py)*0.4));px=e.clientX;py=e.clientY;updateCam();});
+canvas.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(1.2,Math.min(8,dist+e.deltaY*0.002));updateCam();},{passive:false});
+
+function inspect(root){
+  var tris=0,meshes=0,nodeCount=0,matSet={},texSet={},glow=[];
+  root.traverse(function(o){
+    nodeCount++;
+    if(o.isMesh){
+      meshes++;
+      var g=o.geometry;
+      tris+=g.index?g.index.count/3:(g.attributes.position?g.attributes.position.count/3:0);
+      (Array.isArray(o.material)?o.material:[o.material]).forEach(function(mm){
+        if(!mm)return;matSet[mm.uuid]=1;
+        ['map','normalMap','emissiveMap','metalnessMap','roughnessMap','aoMap'].forEach(function(k){if(mm[k])texSet[mm[k].uuid]=1;});
+        var ec=mm.emissive?mm.emissive.getHex():0;
+        if((mm.emissiveIntensity!=null&&mm.emissiveIntensity>0.05&&ec!==0)||mm.emissiveMap)glow.push(o.name||'(mesh)');
+      });
+    }
+  });
+  var glowU=[];glow.forEach(function(g){if(glowU.indexOf(g)<0)glowU.push(g)});
+  return {tris:Math.round(tris),meshes:meshes,nodeCount:nodeCount,mats:Object.keys(matSet).length,texs:Object.keys(texSet).length,glow:glowU};
+}
+function frameModel(obj){
+  var box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3(),c=new THREE.Vector3();
+  box.getSize(size);box.getCenter(c);
+  obj.position.y-=box.min.y;obj.position.x-=c.x;obj.position.z-=c.z;
+  targetY=size.y*0.5;dist=Math.max(1.6,size.y*1.55);
+  shadow.scale.setScalar(Math.max(0.35,size.x/1.6));updateCam();
+  return {h:size.y};
+}
+function clearModel(){
+  if(!model)return;
+  scene.remove(model);
+  model.traverse(function(o){if(o.isMesh){o.geometry.dispose();(Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){if(m)m.dispose()})}});
+  model=null;
+}
+function applyDS(on){if(!model)return;model.traverse(function(o){if(o.isMesh&&o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){m.side=on?THREE.DoubleSide:THREE.FrontSide;m.needsUpdate=true})}})}
+function applyWire(on){if(!model)return;model.traverse(function(o){if(o.isMesh&&o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){m.wireframe=on})}})}
+function loadGLB(url,name){
+  log(T.loadingModel+' '+name+' …');
+  var loader=new THREE.GLTFLoader();
+  loader.load(url,function(gltf){
+    clearModel();model=gltf.scene;scene.add(model);
+    var first=inspect(model);var f=frameModel(model);
+    applyWire(wire);applyDS(dsOn);
+    document.getElementById('mName').textContent=name;
+    document.getElementById('mTri').textContent=first.tris+' tris '+(first.tris<=6000?T.ok:T.over);
+    document.getElementById('mMesh').textContent=first.meshes+' / '+first.nodeCount;
+    document.getElementById('mMat').textContent=first.mats+' / '+first.texs;
+    document.getElementById('mH').textContent=f.h.toFixed(3);
+    document.getElementById('mFoot').textContent='0.000 '+T.grounded;
+    document.getElementById('mDir').textContent='+X';
+    document.getElementById('mGlow').textContent=first.glow.length?first.glow.slice(0,3).join('、')+(first.glow.length>3?'…':''):T.none;
+    log(T.done+': '+first.tris+' tris / '+first.meshes+' mesh / '+first.texs+' tex');
+  },undefined,function(){log('❌ '+T.fail+': '+name)});
+}
+var LIST=['angela_base','angela_sanctum','angela_aurora','angela_hacker','monkey_base','monkey_solar','monkey_chaos','lixin_base','lixin_dragonfrost','lixin_starlight','lixin_ynsm','luban_base','luban_photon','luban_field','doria_base','doria_starlight','doria_ultimate','doria_reef'];
+var sel=document.getElementById('sel');
+LIST.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o)});
+sel.addEventListener('change',function(){loadGLB('./models/'+sel.value+'.glb',sel.value)});
+var m0=q.get('m'),cur=(m0&&LIST.indexOf(m0)>=0)?m0:'lixin_dragonfrost';
+sel.value=cur;log(T.list+' '+LIST.length+' '+T.items+' '+cur);
+if(q.get('v')&&views[q.get('v')]){var vv=q.get('v');az=views[vv].az;el=views[vv].el;updateCam();
+  document.querySelectorAll('#ops button[data-v]').forEach(function(x){x.classList.toggle('on',x.dataset.v===vv)});}
+loadGLB('./models/'+cur+'.glb',cur);
+
+function loadFile(f){loadGLB(URL.createObjectURL(f),f.name);}
+var drop=document.getElementById('drop');
+['dragover','dragenter'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('hot')})});
+['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('hot')})});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files[0];if(f)loadFile(f)});
+drop.addEventListener('click',function(){document.getElementById('file').click()});
+document.getElementById('file').addEventListener('change',function(e){var f=e.target.files[0];if(f)loadFile(f)});
+
+document.querySelectorAll('#ops button[data-v]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#ops button[data-v]').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var v=views[b.dataset.v];az=v.az;el=v.el;
+    if(model){var box=new THREE.Box3().setFromObject(model);dist=box.getSize(new THREE.Vector3()).y*1.55;}
+    updateCam();
+  });
+});
+document.getElementById('btnWire').addEventListener('click',function(e){wire=!wire;applyWire(wire);e.target.classList.toggle('on',wire)});
+document.getElementById('btnSpin').addEventListener('click',function(e){spin=!spin;e.target.classList.toggle('on',spin)});
+document.getElementById('btnGround').addEventListener('click',function(e){groundOn=!groundOn;ground.visible=grid.visible=shadow.visible=groundOn;e.target.classList.toggle('on',groundOn)});
+document.getElementById('btnDS').addEventListener('click',function(e){dsOn=!dsOn;applyDS(dsOn);e.target.classList.toggle('on',dsOn)});
+
+var frames=0,fpsT=performance.now();
+function tick(t){
+  requestAnimationFrame(tick);
+  if(spin&&model)model.rotation.y+=0.012;
+  renderer.render(scene,camera);
+  frames++;
+  if(t-fpsT>600){document.getElementById('mFps').textContent=Math.round(frames*1000/(t-fpsT));frames=0;fpsT=t;}
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
